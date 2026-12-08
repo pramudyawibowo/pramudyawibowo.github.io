@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portofolio proyek web dan galeri katalog kopi Warkop Gunung — Pramudya Wibowo.">
   <title>Portofolio — Pramudya Wibowo</title>
-  <link rel="icon" href="img/polinema.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafaf9' font-family='monospace' font-size='13' font-weight='600'%3EPW%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,23 +153,23 @@
         </article>
 
         <article data-tags="web ui" class="project-card rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 overflow-hidden flex flex-col">
-          <div class="aspect-[16/9] bg-stone-100 dark:bg-stone-800 flex items-center justify-center p-6">
-            <img src="img/polinema.png" alt="Profil Politeknik Negeri Malang" class="h-24 w-24 object-contain">
+          <div class="aspect-[16/9] bg-stone-100 dark:bg-stone-800 overflow-hidden">
+            <img src="img/bg.jpg" alt="Halaman Profil" class="w-full h-full object-cover">
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
             <div class="space-y-2">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="font-semibold text-base">Profil &amp; Peta Kampus</h2>
+                <h2 class="font-semibold text-base">Halaman Profil &amp; Pendidikan</h2>
                 <span class="font-mono-code text-[11px] text-stone-400">about.html</span>
               </div>
               <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
-                Halaman biodata mahasiswa, riwayat pendidikan dari Probolinggo hingga Polinema, kontak cepat, dan peta OpenStreetMap interaktif.
+                Ringkasan profil, riwayat pendidikan, dan daftar keahlian teknis dengan navigasi tab yang ringan.
               </p>
             </div>
             <div class="flex items-center justify-between gap-3 pt-3 border-t border-stone-100 dark:border-stone-800">
               <div class="flex flex-wrap gap-1.5 text-[11px]">
                 <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Profil</span>
-                <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Peta</span>
+                <span class="px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300">Editorial</span>
               </div>
               <a href="about.html" class="text-xs font-medium text-teal-700 dark:text-teal-400 hover:underline">Buka profil &rarr;</a>
             </div>
@@ -294,7 +294,7 @@
       <div>
         <h2 class="text-lg font-semibold tracking-tight">Catatan Penyeduhan Kopi</h2>
         <p class="text-sm text-stone-600 dark:text-stone-400 mt-0.5">
-          Ringkasan catatan seduh dari halaman awal Warkop Gunung (Argopuro).
+          Ringkasan catatan seduh dari proyek Warkop Gunung.
         </p>
       </div>
 
@@ -355,7 +355,7 @@
   <!-- Footer -->
   <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
     <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
-      <div>&copy; Pramudya Wibowo &middot; NIM 1941720054 &middot; Politeknik Negeri Malang</div>
+      <div>&copy; Pramudya Wibowo &middot; Politeknik Negeri Malang</div>
       <div class="flex flex-wrap gap-4">
         <a href="index.html" class="hover:text-stone-900 dark:hover:text-stone-100">Beranda</a>
         <a href="about.html" class="hover:text-stone-900 dark:hover:text-stone-100">Tentang</a>
@@ -369,7 +369,6 @@
   <script src="assets/app.js"></script>
   <script>
     (function () {
-      // Project filter tabs
       const filterBtns = document.querySelectorAll('.project-filter');
       const cards = document.querySelectorAll('.project-card');
 
@@ -392,7 +391,6 @@
         });
       });
 
-      // Coffee gallery & lightbox
       const coffees = {
         robusta: {
           name: 'Robusta Gold',

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Halaman masuk dan pendaftaran demo — Pramudya Wibowo.">
   <title>Login — Pramudya Wibowo</title>
-  <link rel="icon" href="img/polinema.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fafaf9' font-family='monospace' font-size='13' font-weight='600'%3EPW%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +65,7 @@
       <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 space-y-6">
         <!-- Card Header -->
         <div class="flex items-center gap-3">
-          <img src="img/polinema.png" alt="Logo Politeknik Negeri Malang" class="w-10 h-10 object-contain">
+          <span class="w-9 h-9 rounded bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 font-mono-code text-xs font-medium grid place-items-center shrink-0">PW</span>
           <div>
             <h1 class="text-lg font-bold tracking-tight">Akses Akun</h1>
             <p class="text-xs text-stone-500 dark:text-stone-400">Form demo halaman masuk &amp; pendaftaran.</p>
@@ -82,7 +82,7 @@
         <form id="panel-login" class="auth-panel space-y-4" novalidate>
           <div class="space-y-1.5">
             <label for="login-user" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Username atau Email</label>
-            <input id="login-user" type="text" required autocomplete="username" placeholder="1941720054@student.polinema.ac.id" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
+            <input id="login-user" type="text" required autocomplete="username" placeholder="nama@contoh.com" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
           </div>
 
           <div class="space-y-1.5">
@@ -117,7 +117,7 @@
 
           <div class="space-y-1.5">
             <label for="reg-email" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Email</label>
-            <input id="reg-email" type="email" required autocomplete="email" placeholder="nama@email.com" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="nama@contoh.com" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
           </div>
 
           <div class="space-y-1.5">
@@ -159,7 +159,7 @@
   <!-- Footer -->
   <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
     <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
-      <div>&copy; Pramudya Wibowo &middot; NIM 1941720054 &middot; Politeknik Negeri Malang</div>
+      <div>&copy; Pramudya Wibowo &middot; Politeknik Negeri Malang</div>
       <div class="flex flex-wrap gap-4">
         <a href="index.html" class="hover:text-stone-900 dark:hover:text-stone-100">Beranda</a>
         <a href="about.html" class="hover:text-stone-900 dark:hover:text-stone-100">Tentang</a>
@@ -192,7 +192,6 @@
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-auth-tab')));
       });
 
-      // Toggle password visibility
       document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const targetId = btn.getAttribute('data-toggle-pass');
@@ -208,7 +207,6 @@
         });
       });
 
-      // Password strength check
       const regPass = document.getElementById('reg-pass');
       const bars = document.querySelectorAll('#strength-bars span');
       const strengthLabel = document.getElementById('strength-label');
@@ -241,7 +239,6 @@
         });
       }
 
-      // Login form submit
       document.getElementById('panel-login').addEventListener('submit', (e) => {
         e.preventDefault();
         const user = document.getElementById('login-user').value.trim();
@@ -253,7 +250,6 @@
         window.showToast('Masuk berhasil (demo) — selamat datang, ' + user);
       });
 
-      // Register form submit
       document.getElementById('panel-register').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('reg-name').value.trim();
