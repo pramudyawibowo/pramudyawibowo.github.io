@@ -1,396 +1,260 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Tentang Pramudya Wibowo — Biodata lengkap, riwayat pendidikan, kontak, dan peta lokasi.">
-  <title>Tentang Saya — Pramudya Wibowo</title>
+  <meta name="description" content="Tentang Pramudya Wibowo — Biodata, riwayat pendidikan, kontak, dan lokasi.">
+  <title>Tentang — Pramudya Wibowo</title>
   <link rel="icon" href="img/polinema.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#060913',
-            surface: '#0d1323'
-          }
-        }
-      }
-    };
+    tailwind.config = { darkMode: 'class' };
     (function(){
-      var t = localStorage.getItem('pw-theme-v2');
-      if (t === 'light') document.documentElement.classList.remove('dark');
-      else document.documentElement.classList.add('dark');
+      if (localStorage.getItem('pw-theme-v3') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
-
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="assets/custom.css">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased min-h-screen flex flex-col">
 
-  <!-- Ambient Aurora -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute inset-0 bg-dot-grid opacity-70"></div>
-    <div class="animate-float-slow absolute -top-32 right-0 w-[480px] h-[480px] rounded-full bg-indigo-500/15 dark:bg-indigo-500/20 blur-[120px]"></div>
-    <div class="animate-float-slower absolute bottom-0 -left-32 w-[460px] h-[460px] rounded-full bg-sky-500/15 dark:bg-sky-500/20 blur-[120px]"></div>
-  </div>
-
-  <!-- Floating Pill Navbar -->
-  <header class="sticky top-4 z-50 px-4">
-    <div class="max-w-5xl mx-auto rounded-full border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/40 px-4 sm:px-5 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold text-sm grid place-items-center shadow-md shadow-sky-500/25 group-hover:scale-105 transition">PW</span>
-        <div class="leading-tight hidden sm:block">
-          <div class="font-display font-bold text-sm tracking-tight">Pramudya Wibowo</div>
-          <div class="font-mono-code text-[11px] text-slate-500 dark:text-slate-400">pramudyawibowo.github.io</div>
-        </div>
+  <!-- Top Navigation -->
+  <header class="border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+        <span class="w-7 h-7 rounded bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 font-mono-code text-xs font-medium grid place-items-center">PW</span>
+        <span>Pramudya Wibowo</span>
       </a>
 
-      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-white/5 p-1 rounded-full border border-slate-200/70 dark:border-white/5">
-        <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Beranda</a>
-        <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-white/10 text-sky-600 dark:text-sky-300 shadow-sm">Tentang</a>
-        <a href="menu.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Portofolio</a>
-        <a href="pesan.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Kontak</a>
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Beranda</a>
+        <a href="about.html" class="font-semibold text-stone-900 dark:text-stone-100">Tentang</a>
+        <a href="menu.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Portofolio</a>
+        <a href="pesan.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Kontak</a>
+        <a href="login.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Login</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <a href="login.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 hover:border-sky-400/60 hover:text-sky-500 dark:hover:text-sky-300 transition">
-          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-          <span>Portal</span>
-        </a>
-        <button type="button" data-theme-toggle aria-label="Ganti tema" class="w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-500 transition">
-          <i data-theme-icon data-lucide="sun" class="w-4 h-4"></i>
+        <button type="button" data-theme-toggle aria-label="Ganti tema" class="w-9 h-9 rounded-md border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 grid place-items-center text-stone-600 dark:text-stone-300 transition-colors">
+          <i data-theme-icon data-lucide="moon" class="w-4 h-4"></i>
         </button>
-        <button type="button" data-mobile-toggle aria-label="Buka menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200">
+        <button type="button" data-mobile-toggle aria-label="Buka menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-md border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 grid place-items-center text-stone-600 dark:text-stone-300">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl p-3 space-y-1">
-      <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="home" class="w-4 h-4"></i> Beranda</a>
-      <a href="about.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-300 font-semibold text-sm"><i data-lucide="user" class="w-4 h-4"></i> Tentang Saya</a>
-      <a href="menu.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="briefcase" class="w-4 h-4"></i> Portofolio &amp; Karya</a>
-      <a href="pesan.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="mail" class="w-4 h-4"></i> Kontak &amp; Simulasi</a>
-      <a href="login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="shield" class="w-4 h-4"></i> Portal Akses</a>
+    <div id="mobile-nav" class="hidden md:hidden border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 px-5 py-3 space-y-1 text-sm">
+      <a href="index.html" class="block py-2 text-stone-600 dark:text-stone-400">Beranda</a>
+      <a href="about.html" class="block py-2 font-semibold text-stone-900 dark:text-stone-100">Tentang</a>
+      <a href="menu.html" class="block py-2 text-stone-600 dark:text-stone-400">Portofolio</a>
+      <a href="pesan.html" class="block py-2 text-stone-600 dark:text-stone-400">Kontak</a>
+      <a href="login.html" class="block py-2 text-stone-600 dark:text-stone-400">Login</a>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-16">
+  <main class="flex-1 max-w-4xl w-full mx-auto px-5 py-14 space-y-10">
 
-    <!-- Profile Header Banner -->
-    <section class="relative overflow-hidden rounded-[2rem] border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl p-7 sm:p-10 shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal">
-      <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-gradient-to-br from-sky-500/20 to-fuchsia-500/20 blur-3xl pointer-events-none"></div>
-      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-6">
-          <div class="w-24 h-24 rounded-3xl p-[3px] bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 shadow-xl shadow-indigo-500/20 shrink-0">
-            <div class="w-full h-full rounded-[21px] bg-white dark:bg-slate-950 grid place-items-center font-display font-extrabold text-3xl bg-gradient-to-br from-sky-400 to-indigo-500 bg-clip-text text-transparent">
-              PW
-            </div>
-          </div>
-          <div>
-            <span class="inline-flex items-center gap-1.5 font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-1.5">
-              <i data-lucide="id-card" class="w-3.5 h-3.5"></i> Tentang Saya
-            </span>
-            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">Pramudya Wibowo</h1>
-            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-2 max-w-xl">
-              Mahasiswa <strong>D4 Teknik Informatika</strong> (Kelas TI 2D &bull; NIM <span class="font-mono-code">1941720054</span>) di Politeknik Negeri Malang, lahir dan berasal dari Kota Probolinggo.
-            </p>
-          </div>
-        </div>
-
-        <a href="https://www.polinema.ac.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-4 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/[0.04] hover:border-sky-400/60 transition self-start lg:self-center">
-          <img src="img/polinema.png" alt="Politeknik Negeri Malang" class="w-12 h-12 object-contain">
-          <div>
-            <div class="font-bold text-sm">Politeknik Negeri Malang</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">Jurusan Teknologi Informasi</div>
-          </div>
-        </a>
+    <!-- Header -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="space-y-2">
+        <h1 class="text-3xl font-bold tracking-tight">Tentang Saya</h1>
+        <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 max-w-xl">
+          Biodata pribadi, riwayat pendidikan dari Probolinggo hingga Malang, kontak, dan peta lokasi kampus.
+        </p>
       </div>
+      <a href="https://www.polinema.ac.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-3.5 py-2.5 rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-stone-400 dark:hover:border-stone-600 transition-colors self-start">
+        <img src="img/polinema.png" alt="Logo Polinema" class="w-9 h-9 object-contain">
+        <div class="text-xs leading-snug">
+          <div class="font-semibold text-stone-900 dark:text-stone-100">Politeknik Negeri Malang</div>
+          <div class="text-stone-500">Teknologi Informasi</div>
+        </div>
+      </a>
     </section>
 
-    <!-- Interactive Explorer -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- Underline Tabs -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap gap-6 border-b border-stone-200 dark:border-stone-800 text-sm" role="tablist">
+        <button type="button" data-tab="ringkasan" class="about-tab pb-3 -mb-px border-b-2 border-stone-900 dark:border-stone-100 font-semibold text-stone-900 dark:text-stone-100 transition-colors">Ringkasan</button>
+        <button type="button" data-tab="biodata" class="about-tab pb-3 -mb-px border-b-2 border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Biodata</button>
+        <button type="button" data-tab="pendidikan" class="about-tab pb-3 -mb-px border-b-2 border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Pendidikan</button>
+        <button type="button" data-tab="kontak" class="about-tab pb-3 -mb-px border-b-2 border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Kontak</button>
+        <button type="button" data-tab="lokasi" class="about-tab pb-3 -mb-px border-b-2 border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Lokasi</button>
+      </div>
 
-      <!-- Left Tab Rail -->
-      <aside class="lg:col-span-4 lg:sticky lg:top-24 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl p-4 shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal">
-        <div class="px-3 pt-1 pb-3 font-mono-code text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
-          Navigasi Profil
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-1 gap-1.5" role="tablist">
-          <button type="button" data-tab="ringkasan" class="about-tab flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition text-left bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25">
-            <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i><span>Ringkasan</span>
-          </button>
-          <button type="button" data-tab="biodata" class="about-tab flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent">
-            <i data-lucide="user-round" class="w-4 h-4 shrink-0"></i><span>Biodata</span>
-          </button>
-          <button type="button" data-tab="pendidikan" class="about-tab flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent">
-            <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i><span>Pendidikan</span>
-          </button>
-          <button type="button" data-tab="kontak" class="about-tab flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent">
-            <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i><span>Kontak</span>
-          </button>
-          <button type="button" data-tab="lokasi" class="about-tab flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-medium transition text-left text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent">
-            <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i><span>Peta Lokasi</span>
-          </button>
-        </div>
+      <!-- Panel: Ringkasan -->
+      <div id="tab-ringkasan" class="about-panel rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 space-y-5">
+        <p class="text-stone-700 dark:text-stone-300 leading-relaxed">
+          Saya <strong>Pramudya Wibowo</strong>, mahasiswa kelas <strong>TI 2D</strong> dengan NIM <span class="font-mono-code text-sm">1941720054</span> di Politeknik Negeri Malang, Jurusan Teknologi Informasi, program studi D4 Teknik Informatika. Saya lahir dan berasal dari Kota Probolinggo, Jawa Timur.
+        </p>
+        <p class="text-stone-600 dark:text-stone-400 leading-relaxed text-sm sm:text-base">
+          Di halaman ini saya merangkum data diri sekaligus beberapa proyek web yang pernah dibuat, termasuk katalog kedai kopi <em>Warkop Gunung</em> dan kalkulator pemesanan interaktif.
+        </p>
 
-        <div class="hidden lg:block mt-5 pt-5 border-t border-slate-200/80 dark:border-white/10 px-2">
-          <div class="font-mono-code text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Media Sosial</div>
-          <div class="flex gap-2">
-            <a href="https://github.com/pramudyawibowo" target="_blank" rel="noopener noreferrer" class="flex-1 h-10 rounded-xl border border-slate-200 dark:border-white/10 grid place-items-center text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-500 transition" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
-            <a href="https://www.instagram.com/pramudyawibowo_" target="_blank" rel="noopener noreferrer" class="flex-1 h-10 rounded-xl border border-slate-200 dark:border-white/10 grid place-items-center text-slate-600 dark:text-slate-300 hover:border-pink-400 hover:text-pink-500 transition" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
-            <a href="https://www.twitter.com/pramudyawibowo" target="_blank" rel="noopener noreferrer" class="flex-1 h-10 rounded-xl border border-slate-200 dark:border-white/10 grid place-items-center text-slate-600 dark:text-slate-300 hover:border-sky-400 hover:text-sky-500 transition" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
-            <a href="https://www.facebook.com/pramudyawib" target="_blank" rel="noopener noreferrer" class="flex-1 h-10 rounded-xl border border-slate-200 dark:border-white/10 grid place-items-center text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-500 transition" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Right Content Panels -->
-      <div class="lg:col-span-8 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-9 shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal">
-
-        <!-- Panel 1: Ringkasan -->
-        <div id="tab-ringkasan" class="about-panel space-y-6">
+        <div class="pt-4 border-t border-stone-200 dark:border-stone-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <span class="font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Perkenalan</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Salam Kenal!</h2>
+            <div class="font-semibold mb-1">Pengembangan Web</div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">Membangun halaman statis maupun interaktif dengan HTML, CSS, dan JavaScript.</p>
           </div>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Saya <strong>Pramudya Wibowo</strong>, kelas <strong>TI 2D</strong> dengan NIM <span class="font-mono-code font-semibold">1941720054</span>. Saat ini saya menempuh pendidikan di <strong>Politeknik Negeri Malang</strong>, Jurusan Teknologi Informasi, Program Studi <strong>D4 Teknik Informatika</strong>. Saya berasal dari <strong>Kota Probolinggo</strong>, Jawa Timur.
-          </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Saya memiliki ketertarikan khusus pada pengembangan web modern dan desain antarmuka pengguna (UI/UX). Melalui situs profil ini, Anda dapat melihat data diri, riwayat pendidikan, lokasi, serta mencoba langsung proyek web interaktif yang pernah saya kembangkan.
-          </p>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/20">
-              <i data-lucide="layout" class="w-5 h-5 text-sky-500 mb-2"></i>
-              <div class="font-bold text-sm">Desain Antarmuka</div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tata letak modern, rapi, dan responsif.</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20">
-              <i data-lucide="code-2" class="w-5 h-5 text-indigo-500 mb-2"></i>
-              <div class="font-bold text-sm">Web Interaktif</div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Logika JavaScript &amp; komponen dinamis.</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-              <i data-lucide="coffee" class="w-5 h-5 text-amber-500 mb-2"></i>
-              <div class="font-bold text-sm">Kopi Nusantara</div>
-              <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Inspirasi di balik proyek Warkop Gunung.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 2: Biodata -->
-        <div id="tab-biodata" class="about-panel hidden space-y-6">
           <div>
-            <span class="font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Data Diri</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Biodata Lengkap</h2>
+            <div class="font-semibold mb-1">Desain Rapi</div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">Mengutamakan keterbacaan, struktur yang jelas, dan tampilan yang nyaman di mobile.</p>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Nama Lengkap</div>
-              <div class="font-bold mt-1">Pramudya Wibowo</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Tempat, Tanggal Lahir</div>
-              <div class="font-bold mt-1">Probolinggo, 24 Januari 2001</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Kota Asal</div>
-              <div class="font-bold mt-1">Kota Probolinggo, Jawa Timur</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Pekerjaan / Status</div>
-              <div class="font-bold mt-1">Mahasiswa</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Perguruan Tinggi</div>
-              <div class="font-bold mt-1">Politeknik Negeri Malang</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Jurusan &amp; Prodi</div>
-              <div class="font-bold mt-1">Teknologi Informasi &mdash; D4 TI</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">NIM</div>
-              <div class="font-bold font-mono-code mt-1 text-sky-600 dark:text-sky-400">1941720054</div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="font-mono-code text-[11px] uppercase text-slate-500">Kelas</div>
-              <div class="font-bold mt-1">TI 2D</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: Pendidikan -->
-        <div id="tab-pendidikan" class="about-panel hidden space-y-6">
           <div>
-            <span class="font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Riwayat Akademik</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Perjalanan Pendidikan</h2>
+            <div class="font-semibold mb-1">Kopi Nusantara</div>
+            <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">Menyukai eksplorasi kopi daerah yang menjadi tema proyek Warkop Gunung.</p>
           </div>
-
-          <ol class="relative border-l-2 border-sky-500/30 ml-3 space-y-6">
-            <li class="pl-7 relative">
-              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-500 ring-4 ring-sky-500/20"></span>
-              <div class="p-5 rounded-2xl bg-gradient-to-br from-sky-500/10 to-indigo-500/10 border border-sky-500/25">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-display font-bold text-lg">Politeknik Negeri Malang</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-sky-500/20 text-sky-600 dark:text-sky-300">D4 Teknik Informatika</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Jurusan Teknologi Informasi &mdash; Kota Malang, Jawa Timur</p>
-              </div>
-            </li>
-            <li class="pl-7 relative">
-              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-400 ring-4 ring-indigo-400/20"></span>
-              <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-display font-bold text-lg">SMKN 2 Probolinggo</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">SMK</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Kota Probolinggo, Jawa Timur</p>
-              </div>
-            </li>
-            <li class="pl-7 relative">
-              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-400/15"></span>
-              <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-display font-bold text-lg">SMPN 1 Probolinggo</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">SMP</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Kota Probolinggo, Jawa Timur</p>
-              </div>
-            </li>
-            <li class="pl-7 relative">
-              <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-400/15"></span>
-              <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-display font-bold text-lg">SDN Sukabumi 5 Probolinggo</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-code font-semibold bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-300">SD</span>
-                </div>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Kota Probolinggo, Jawa Timur</p>
-              </div>
-            </li>
-          </ol>
         </div>
+      </div>
 
-        <!-- Panel 4: Kontak -->
-        <div id="tab-kontak" class="about-panel hidden space-y-6">
-          <div>
-            <span class="font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Saluran Langsung</span>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Informasi Kontak</h2>
+      <!-- Panel: Biodata -->
+      <div id="tab-biodata" class="about-panel hidden rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8">
+        <dl class="divide-y divide-stone-200 dark:divide-stone-800 text-sm">
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">Nama Lengkap</dt>
+            <dd class="sm:col-span-2 font-medium">Pramudya Wibowo</dd>
           </div>
-
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="flex items-center gap-3.5">
-                <span class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 grid place-items-center"><i data-lucide="mail" class="w-5 h-5"></i></span>
-                <div>
-                  <div class="text-xs text-slate-500">Email Resmi</div>
-                  <a href="mailto:1941720054@student.polinema.ac.id" class="font-mono-code text-sm font-semibold hover:text-sky-500 break-all">1941720054@student.polinema.ac.id</a>
-                </div>
-              </div>
-              <button type="button" data-copy="1941720054@student.polinema.ac.id" data-copy-label="Email" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-sky-400 transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="flex items-center gap-3.5">
-                <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 grid place-items-center"><i data-lucide="smartphone" class="w-5 h-5"></i></span>
-                <div>
-                  <div class="text-xs text-slate-500">No. Handphone</div>
-                  <div class="font-mono-code text-sm font-semibold">0822-4410-1304</div>
-                </div>
-              </div>
-              <button type="button" data-copy="082244101304" data-copy-label="Nomor HP" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-300 dark:border-white/15 hover:border-sky-400 transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
-              <div class="flex items-center gap-3.5">
-                <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-500 grid place-items-center"><i data-lucide="building-2" class="w-5 h-5"></i></span>
-                <div>
-                  <div class="text-xs text-slate-500">Telepon Kampus Polinema</div>
-                  <div class="font-mono-code text-sm font-semibold">(0341) 404424</div>
-                </div>
-              </div>
-            </div>
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">Tempat, Tanggal Lahir</dt>
+            <dd class="sm:col-span-2 font-medium">Probolinggo, 24 Januari 2001</dd>
           </div>
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">Asal Kota</dt>
+            <dd class="sm:col-span-2 font-medium">Kota Probolinggo, Jawa Timur</dd>
+          </div>
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">Pekerjaan</dt>
+            <dd class="sm:col-span-2 font-medium">Mahasiswa</dd>
+          </div>
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">Perguruan Tinggi</dt>
+            <dd class="sm:col-span-2 font-medium">Politeknik Negeri Malang</dd>
+          </div>
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">Jurusan / Prodi</dt>
+            <dd class="sm:col-span-2 font-medium">Teknologi Informasi &mdash; D4 Teknik Informatika</dd>
+          </div>
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+            <dt class="text-stone-500 dark:text-stone-400">NIM / Kelas</dt>
+            <dd class="sm:col-span-2 font-medium font-mono-code">1941720054 &middot; TI 2D</dd>
+          </div>
+        </dl>
+      </div>
 
-          <a href="pesan.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-indigo-600 shadow-lg shadow-sky-500/20 hover:-translate-y-0.5 transition">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Kirim Pesan via Formulir</span>
-          </a>
-        </div>
-
-        <!-- Panel 5: Peta Lokasi -->
-        <div id="tab-lokasi" class="about-panel hidden space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-4">
+      <!-- Panel: Pendidikan -->
+      <div id="tab-pendidikan" class="about-panel hidden rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8">
+        <ol class="divide-y divide-stone-200 dark:divide-stone-800 text-sm">
+          <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
             <div>
-              <span class="font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold">Peta Interaktif</span>
-              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Kampus &amp; Kota Asal</h2>
+              <div class="font-semibold">Politeknik Negeri Malang</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Jurusan Teknologi Informasi &mdash; Prodi D4 Teknik Informatika</div>
             </div>
+            <span class="font-mono-code text-xs text-teal-700 dark:text-teal-400">Perguruan Tinggi</span>
+          </li>
+          <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold">SMKN 2 Probolinggo</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Kota Probolinggo, Jawa Timur</div>
+            </div>
+            <span class="font-mono-code text-xs text-stone-500">SMK</span>
+          </li>
+          <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold">SMPN 1 Probolinggo</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Kota Probolinggo, Jawa Timur</div>
+            </div>
+            <span class="font-mono-code text-xs text-stone-500">SMP</span>
+          </li>
+          <li class="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <div class="font-semibold">SDN Sukabumi 5 Probolinggo</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Kota Probolinggo, Jawa Timur</div>
+            </div>
+            <span class="font-mono-code text-xs text-stone-500">SD</span>
+          </li>
+        </ol>
+      </div>
 
-            <div class="inline-flex p-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
-              <button type="button" data-map-key="polinema" class="map-switch px-4 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow">Polinema</button>
-              <button type="button" data-map-key="probolinggo" class="map-switch px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300">Probolinggo</button>
+      <!-- Panel: Kontak -->
+      <div id="tab-kontak" class="about-panel hidden rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 space-y-5">
+        <div class="divide-y divide-stone-200 dark:divide-stone-800 text-sm">
+          <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-stone-500">Email</div>
+              <a href="mailto:1941720054@student.polinema.ac.id" class="font-mono-code font-medium hover:underline">1941720054@student.polinema.ac.id</a>
+            </div>
+            <button type="button" data-copy="1941720054@student.polinema.ac.id" data-copy-label="Email" class="px-3 py-1.5 rounded-md border border-stone-200 dark:border-stone-700 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Salin</button>
+          </div>
+          <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-stone-500">No. HP</div>
+              <div class="font-mono-code font-medium">0822-4410-1304</div>
+            </div>
+            <button type="button" data-copy="082244101304" data-copy-label="Nomor HP" class="px-3 py-1.5 rounded-md border border-stone-200 dark:border-stone-700 text-xs font-medium hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors">Salin</button>
+          </div>
+          <div class="py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs text-stone-500">Telepon Kampus</div>
+              <div class="font-mono-code font-medium">(0341) 404424</div>
             </div>
           </div>
-
-          <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 h-[360px] bg-slate-200 dark:bg-slate-900">
-            <iframe
-              id="about-map-iframe"
-              title="Peta Lokasi Pramudya Wibowo"
-              class="w-full h-full border-0"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=112.6095%2C-7.9502%2C112.6215%2C-7.9422&amp;layer=mapnik&amp;marker=-7.946221%2C112.615590">
-            </iframe>
-          </div>
-
-          <p id="about-map-label" class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            <i data-lucide="map-pin" class="w-4 h-4 text-sky-500 shrink-0"></i>
-            <span>Politeknik Negeri Malang &mdash; Jl. Soekarno Hatta No.9, Lowokwaru, Kota Malang (-7.946221, 112.615590)</span>
-          </p>
         </div>
 
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="pesan.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-stone-900 text-stone-50 hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 transition-colors">
+            Kirim Pesan
+          </a>
+          <a href="https://github.com/pramudyawibowo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-stone-200 dark:border-stone-700 text-sm hover:bg-stone-100 dark:hover:bg-stone-800">GitHub</a>
+          <a href="https://www.instagram.com/pramudyawibowo_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-stone-200 dark:border-stone-700 text-sm hover:bg-stone-100 dark:hover:bg-stone-800">Instagram</a>
+        </div>
+      </div>
+
+      <!-- Panel: Lokasi -->
+      <div id="tab-lokasi" class="about-panel hidden rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm font-medium">Peta Lokasi</div>
+          <div class="inline-flex rounded-md border border-stone-200 dark:border-stone-700 overflow-hidden text-xs font-medium">
+            <button type="button" data-map-key="polinema" class="map-switch px-3.5 py-1.5 bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900">Polinema</button>
+            <button type="button" data-map-key="probolinggo" class="map-switch px-3.5 py-1.5 text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800">Probolinggo</button>
+          </div>
+        </div>
+
+        <div class="rounded-md overflow-hidden border border-stone-200 dark:border-stone-800 h-[340px] bg-stone-100 dark:bg-stone-800">
+          <iframe
+            id="about-map-iframe"
+            title="Peta Lokasi Pramudya Wibowo"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=112.6095%2C-7.9502%2C112.6215%2C-7.9422&amp;layer=mapnik&amp;marker=-7.946221%2C112.615590">
+          </iframe>
+        </div>
+
+        <p id="about-map-label" class="text-xs text-stone-500 dark:text-stone-400">
+          Politeknik Negeri Malang &mdash; Jl. Soekarno Hatta No.9, Lowokwaru, Kota Malang (-7.946221, 112.615590)
+        </p>
       </div>
     </section>
+
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-surface/60 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200/80 dark:border-white/10">
-        <div class="flex items-center gap-3.5">
-          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold grid place-items-center">PW</span>
-          <div>
-            <div class="font-display font-bold text-base">Pramudya Wibowo</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">D4 Teknik Informatika &bull; Politeknik Negeri Malang &bull; Probolinggo</div>
-          </div>
-        </div>
-        <div class="flex flex-wrap gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
-          <a href="index.html" class="hover:text-sky-500 transition">Beranda</a>
-          <a href="about.html" class="hover:text-sky-500 transition">Tentang</a>
-          <a href="menu.html" class="hover:text-sky-500 transition">Portofolio</a>
-          <a href="pesan.html" class="hover:text-sky-500 transition">Kontak</a>
-          <a href="login.html" class="hover:text-sky-500 transition">Portal</a>
-        </div>
-      </div>
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-        <span>&copy; Pramudya Wibowo &mdash; NIM 1941720054 &bull; Kelas TI 2D</span>
-        <a href="mailto:1941720054@student.polinema.ac.id" class="font-mono-code hover:text-sky-500 transition">1941720054@student.polinema.ac.id</a>
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
+    <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+      <div>&copy; Pramudya Wibowo &middot; NIM 1941720054 &middot; Politeknik Negeri Malang</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-stone-900 dark:hover:text-stone-100">Beranda</a>
+        <a href="about.html" class="hover:text-stone-900 dark:hover:text-stone-100">Tentang</a>
+        <a href="menu.html" class="hover:text-stone-900 dark:hover:text-stone-100">Portofolio</a>
+        <a href="pesan.html" class="hover:text-stone-900 dark:hover:text-stone-100">Kontak</a>
+        <a href="login.html" class="hover:text-stone-900 dark:hover:text-stone-100">Login</a>
       </div>
     </div>
   </footer>
@@ -405,10 +269,10 @@
         tabBtns.forEach((btn) => {
           const active = btn.getAttribute('data-tab') === id;
           btn.className =
-            'about-tab flex items-center gap-3 px-4 py-3 rounded-2xl text-sm transition text-left ' +
+            'about-tab pb-3 -mb-px border-b-2 transition-colors ' +
             (active
-              ? 'font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-500/25'
-              : 'font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent');
+              ? 'border-stone-900 dark:border-stone-100 font-semibold text-stone-900 dark:text-stone-100'
+              : 'border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200');
         });
         panels.forEach((p) => p.classList.toggle('hidden', p.id !== 'tab-' + id));
       }
@@ -417,9 +281,9 @@
         btn.addEventListener('click', () => activateTab(btn.getAttribute('data-tab')));
       });
 
-      const initialHash = window.location.hash.replace('#', '');
-      if (['ringkasan', 'biodata', 'pendidikan', 'kontak', 'lokasi'].includes(initialHash)) {
-        activateTab(initialHash);
+      const hash = window.location.hash.replace('#', '');
+      if (['ringkasan', 'biodata', 'pendidikan', 'kontak', 'lokasi'].includes(hash)) {
+        activateTab(hash);
       }
 
       const maps = {
@@ -434,20 +298,20 @@
       };
 
       const iframe = document.getElementById('about-map-iframe');
-      const labelSpan = document.querySelector('#about-map-label span');
+      const label = document.getElementById('about-map-label');
       document.querySelectorAll('.map-switch').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.getAttribute('data-map-key');
           document.querySelectorAll('.map-switch').forEach((b) => {
             const active = b === btn;
             b.className =
-              'map-switch px-4 py-1.5 rounded-full text-xs font-semibold transition ' +
+              'map-switch px-3.5 py-1.5 transition-colors ' +
               (active
-                ? 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow'
-                : 'text-slate-600 dark:text-slate-300');
+                ? 'bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900'
+                : 'text-stone-600 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800');
           });
           if (iframe && maps[key]) iframe.src = maps[key].src;
-          if (labelSpan && maps[key]) labelSpan.textContent = maps[key].label;
+          if (label && maps[key]) label.textContent = maps[key].label;
         });
       });
     })();

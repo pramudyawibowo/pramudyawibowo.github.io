@@ -1,330 +1,283 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portal Akses — Halaman masuk & pendaftaran akun bergaya modern milik Pramudya Wibowo.">
-  <title>Portal Akses — Pramudya Wibowo</title>
+  <meta name="description" content="Halaman masuk dan pendaftaran demo — Pramudya Wibowo.">
+  <title>Login — Pramudya Wibowo</title>
   <link rel="icon" href="img/polinema.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#060913',
-            surface: '#0d1323'
-          }
-        }
-      }
-    };
+    tailwind.config = { darkMode: 'class' };
     (function(){
-      var t = localStorage.getItem('pw-theme-v2');
-      if (t === 'light') document.documentElement.classList.remove('dark');
-      else document.documentElement.classList.add('dark');
+      if (localStorage.getItem('pw-theme-v3') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
     })();
   </script>
-
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="assets/custom.css">
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden min-h-screen flex flex-col">
+<body class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 antialiased min-h-screen flex flex-col">
 
-  <!-- Ambient Aurora -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute inset-0 bg-dot-grid opacity-70"></div>
-    <div class="animate-float-slow absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-violet-500/20 blur-[130px]"></div>
-    <div class="animate-float-slower absolute bottom-0 -right-24 w-[480px] h-[480px] rounded-full bg-sky-500/20 blur-[130px]"></div>
-  </div>
-
-  <!-- Floating Pill Navbar -->
-  <header class="sticky top-4 z-50 px-4">
-    <div class="max-w-5xl mx-auto rounded-full border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/40 px-4 sm:px-5 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold text-sm grid place-items-center shadow-md shadow-sky-500/25 group-hover:scale-105 transition">PW</span>
-        <div class="leading-tight hidden sm:block">
-          <div class="font-display font-bold text-sm tracking-tight">Pramudya Wibowo</div>
-          <div class="font-mono-code text-[11px] text-slate-500 dark:text-slate-400">pramudyawibowo.github.io</div>
-        </div>
+  <!-- Top Navigation -->
+  <header class="border-b border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
+    <div class="max-w-4xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+        <span class="w-7 h-7 rounded bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900 font-mono-code text-xs font-medium grid place-items-center">PW</span>
+        <span>Pramudya Wibowo</span>
       </a>
 
-      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-white/5 p-1 rounded-full border border-slate-200/70 dark:border-white/5">
-        <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Beranda</a>
-        <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Tentang</a>
-        <a href="menu.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Portofolio</a>
-        <a href="pesan.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Kontak</a>
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-6 text-sm">
+        <a href="index.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Beranda</a>
+        <a href="about.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Tentang</a>
+        <a href="menu.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Portofolio</a>
+        <a href="pesan.html" class="text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition-colors">Kontak</a>
+        <a href="login.html" class="font-semibold text-stone-900 dark:text-stone-100">Login</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <a href="login.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-sky-400/50 bg-sky-500/15 text-sky-600 dark:text-sky-300">
-          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-          <span>Portal</span>
-        </a>
-        <button type="button" data-theme-toggle aria-label="Ganti tema" class="w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-500 transition">
-          <i data-theme-icon data-lucide="sun" class="w-4 h-4"></i>
+        <button type="button" data-theme-toggle aria-label="Ganti tema" class="w-9 h-9 rounded-md border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 grid place-items-center text-stone-600 dark:text-stone-300 transition-colors">
+          <i data-theme-icon data-lucide="moon" class="w-4 h-4"></i>
         </button>
-        <button type="button" data-mobile-toggle aria-label="Buka menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200">
+        <button type="button" data-mobile-toggle aria-label="Buka menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-md border border-stone-200 dark:border-stone-800 hover:bg-stone-100 dark:hover:bg-stone-900 grid place-items-center text-stone-600 dark:text-stone-300">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
-    <div id="mobile-nav" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl p-3 space-y-1">
-      <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="home" class="w-4 h-4"></i> Beranda</a>
-      <a href="about.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="user" class="w-4 h-4"></i> Tentang Saya</a>
-      <a href="menu.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="briefcase" class="w-4 h-4"></i> Portofolio &amp; Karya</a>
-      <a href="pesan.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="mail" class="w-4 h-4"></i> Kontak &amp; Simulasi</a>
-      <a href="login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-300 font-semibold text-sm"><i data-lucide="shield" class="w-4 h-4"></i> Portal Akses</a>
+    <div id="mobile-nav" class="hidden md:hidden border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 px-5 py-3 space-y-1 text-sm">
+      <a href="index.html" class="block py-2 text-stone-600 dark:text-stone-400">Beranda</a>
+      <a href="about.html" class="block py-2 text-stone-600 dark:text-stone-400">Tentang</a>
+      <a href="menu.html" class="block py-2 text-stone-600 dark:text-stone-400">Portofolio</a>
+      <a href="pesan.html" class="block py-2 text-stone-600 dark:text-stone-400">Kontak</a>
+      <a href="login.html" class="block py-2 font-semibold text-stone-900 dark:text-stone-100">Login</a>
     </div>
   </header>
 
-  <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-14">
-    <div class="w-full max-w-4xl rounded-[2rem] overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/85 dark:bg-surface/85 backdrop-blur-2xl shadow-2xl shadow-slate-900/10 dark:shadow-black/50 grid grid-cols-1 lg:grid-cols-12 reveal">
-
-      <!-- Left Decorative Brand Side -->
-      <div class="lg:col-span-5 relative p-8 sm:p-10 bg-gradient-to-br from-sky-500/15 via-indigo-500/15 to-fuchsia-500/15 border-b lg:border-b-0 lg:border-r border-slate-200/70 dark:border-white/10 flex flex-col justify-between gap-8">
-        <div>
-          <a href="https://www.polinema.ac.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 mb-8">
-            <img src="img/polinema.png" alt="Logo Polinema" class="w-11 h-11 object-contain">
-            <div>
-              <div class="font-display font-bold text-sm">Pramudya Wibowo</div>
-              <div class="text-xs text-slate-500 dark:text-slate-400">D4 Teknik Informatika</div>
-            </div>
-          </a>
-
-          <span class="inline-flex items-center gap-1.5 font-mono-code text-[11px] uppercase tracking-wider text-sky-600 dark:text-sky-300 font-semibold mb-2">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Portal UI Showcase
-          </span>
-          <h1 class="font-display text-3xl font-extrabold tracking-tight leading-tight mb-3">
-            Akses <span class="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">Portal Profil</span>
-          </h1>
-          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Transformasi modern dari halaman login tugas Desain Web sebelumnya, kini hadir dengan antarmuka glassmorphism dan fitur pendaftaran interaktif.
-          </p>
+  <main class="flex-1 flex items-center justify-center px-5 py-14">
+    <div class="w-full max-w-md space-y-5">
+      <div class="rounded-lg border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 p-6 sm:p-8 space-y-6">
+        <!-- Card Header -->
+        <div class="flex items-center gap-3">
+          <img src="img/polinema.png" alt="Logo Politeknik Negeri Malang" class="w-10 h-10 object-contain">
+          <div>
+            <h1 class="text-lg font-bold tracking-tight">Akses Akun</h1>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Form demo halaman masuk &amp; pendaftaran.</p>
+          </div>
         </div>
 
-        <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
-          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i> Mode Masuk &amp; Daftar dalam satu halaman</li>
-          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i> Indikator kekuatan kata sandi real-time</li>
-          <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i> Mendukung tema gelap &amp; terang otomatis</li>
-        </ul>
-      </div>
-
-      <!-- Right Auth Form Side -->
-      <div class="lg:col-span-7 p-8 sm:p-10">
-        <!-- Switcher -->
-        <div class="grid grid-cols-2 p-1 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 mb-7">
-          <button type="button" data-auth-tab="login" class="auth-tab-btn py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-white/10 text-sky-600 dark:text-sky-300 shadow-sm transition">Masuk</button>
-          <button type="button" data-auth-tab="register" class="auth-tab-btn py-2.5 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 transition">Daftar Akun</button>
+        <!-- Tabs -->
+        <div class="flex gap-6 border-b border-stone-200 dark:border-stone-800 text-sm" role="tablist">
+          <button type="button" data-auth-tab="login" class="auth-tab pb-2.5 -mb-px border-b-2 border-stone-900 dark:border-stone-100 font-semibold text-stone-900 dark:text-stone-100 transition-colors">Masuk</button>
+          <button type="button" data-auth-tab="register" class="auth-tab pb-2.5 -mb-px border-b-2 border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Daftar</button>
         </div>
 
         <!-- Login Form -->
-        <form id="form-login" class="space-y-4" novalidate>
-          <div>
-            <label for="l-user" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Username atau Email</label>
-            <div class="relative">
-              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="l-user" type="text" placeholder="pramudya / 1941720054@student.polinema.ac.id" required class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
-            </div>
+        <form id="panel-login" class="auth-panel space-y-4" novalidate>
+          <div class="space-y-1.5">
+            <label for="login-user" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Username atau Email</label>
+            <input id="login-user" type="text" required autocomplete="username" placeholder="1941720054@student.polinema.ac.id" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
           </div>
 
-          <div>
-            <label for="l-pass" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Kata Sandi</label>
+          <div class="space-y-1.5">
+            <label for="login-pass" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Kata Sandi</label>
             <div class="relative">
-              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="l-pass" type="password" placeholder="Masukkan kata sandi" required class="w-full pl-10 pr-11 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
-              <button type="button" data-eye="l-pass" aria-label="Tampilkan sandi" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl grid place-items-center text-slate-400 hover:text-sky-500 transition">
+              <input id="login-pass" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-3 pr-10 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
+              <button type="button" data-toggle-pass="login-pass" aria-label="Tampilkan kata sandi" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
 
-          <div class="flex items-center justify-between text-xs pt-1">
-            <label class="inline-flex items-center gap-2 text-slate-600 dark:text-slate-400 cursor-pointer">
-              <input type="checkbox" class="rounded accent-sky-500">
-              <span>Ingat perangkat ini</span>
+          <div class="flex items-center justify-between text-xs">
+            <label class="inline-flex items-center gap-2 text-stone-600 dark:text-stone-400 cursor-pointer">
+              <input type="checkbox" class="rounded border-stone-300 dark:border-stone-700">
+              <span>Ingat saya</span>
             </label>
-            <a href="pesan.html" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">Butuh bantuan?</a>
+            <span class="text-stone-400">Simulasi statis</span>
           </div>
 
-          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 shadow-lg shadow-sky-500/25 hover:opacity-95 hover:-translate-y-0.5 transition inline-flex items-center justify-center gap-2">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
-            <span>Masuk Sekarang</span>
+          <button type="submit" class="w-full py-2.5 rounded-md text-sm font-medium bg-stone-900 text-stone-50 hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200 transition-colors">
+            Masuk
           </button>
-
-          <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-2">
-            Belum terdaftar? <button type="button" data-auth-tab="register" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">Buat akun baru</button>
-          </p>
         </form>
 
         <!-- Register Form -->
-        <form id="form-register" class="hidden space-y-4" novalidate>
-          <div>
-            <label for="r-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
-            <div class="relative">
-              <i data-lucide="id-card" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="r-name" type="text" placeholder="Nama lengkap Anda" required class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
-            </div>
+        <form id="panel-register" class="auth-panel hidden space-y-4" novalidate>
+          <div class="space-y-1.5">
+            <label for="reg-name" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Nama Lengkap</label>
+            <input id="reg-name" type="text" required autocomplete="name" placeholder="Nama lengkap" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
           </div>
 
-          <div>
-            <label for="r-email" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Alamat Email</label>
-            <div class="relative">
-              <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="r-email" type="email" placeholder="nama@email.com" required class="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
-            </div>
+          <div class="space-y-1.5">
+            <label for="reg-email" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Email</label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="nama@email.com" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
           </div>
 
-          <div>
-            <label for="r-pass" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Kata Sandi Baru</label>
+          <div class="space-y-1.5">
+            <label for="reg-pass" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Kata Sandi</label>
             <div class="relative">
-              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="r-pass" type="password" placeholder="Minimal 6 karakter" required class="w-full pl-10 pr-11 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
-              <button type="button" data-eye="r-pass" aria-label="Tampilkan sandi" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-xl grid place-items-center text-slate-400 hover:text-sky-500 transition">
+              <input id="reg-pass" type="password" required autocomplete="new-password" placeholder="Minimal 6 karakter" class="w-full pl-3 pr-10 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
+              <button type="button" data-toggle-pass="reg-pass" aria-label="Tampilkan kata sandi" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200">
                 <i data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
-            <!-- Password Strength Bar -->
-            <div class="mt-2 flex items-center gap-2">
-              <div class="flex-1 h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
-                <div id="pass-bar" class="h-full w-0 bg-rose-500 transition-all duration-300"></div>
+            <div class="pt-1 space-y-1">
+              <div class="grid grid-cols-4 gap-1.5" id="strength-bars">
+                <span class="h-1 rounded bg-stone-200 dark:bg-stone-800"></span>
+                <span class="h-1 rounded bg-stone-200 dark:bg-stone-800"></span>
+                <span class="h-1 rounded bg-stone-200 dark:bg-stone-800"></span>
+                <span class="h-1 rounded bg-stone-200 dark:bg-stone-800"></span>
               </div>
-              <span id="pass-label" class="font-mono-code text-[11px] text-slate-500">Kosong</span>
+              <div id="strength-label" class="text-[11px] text-stone-500">Kekuatan sandi: &mdash;</div>
             </div>
           </div>
 
-          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl font-semibold text-sm text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 shadow-lg shadow-sky-500/25 hover:opacity-95 hover:-translate-y-0.5 transition inline-flex items-center justify-center gap-2">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span>Buat Akun Baru</span>
+          <div class="space-y-1.5">
+            <label for="reg-confirm" class="block text-xs font-medium text-stone-700 dark:text-stone-300">Konfirmasi Kata Sandi</label>
+            <input id="reg-confirm" type="password" required autocomplete="new-password" placeholder="Ulangi kata sandi" class="w-full px-3 py-2 rounded-md border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-950 text-sm">
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-md text-sm font-medium bg-stone-900 text-stone-50 hover:bg-stone-800 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200 transition-colors">
+            Daftar Akun
           </button>
-
-          <p class="text-center text-xs text-slate-500 dark:text-slate-400 pt-2">
-            Sudah punya akun? <button type="button" data-auth-tab="login" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">Masuk di sini</button>
-          </p>
         </form>
+      </div>
 
-        <div class="mt-7 pt-5 border-t border-slate-200/80 dark:border-white/10 text-center">
-          <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-sky-500 transition">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            <span>Kembali ke Beranda Profil</span>
-          </a>
-        </div>
+      <div class="text-center text-xs text-stone-500">
+        <a href="index.html" class="hover:text-stone-900 dark:hover:text-stone-100 transition-colors">&larr; Kembali ke Beranda</a>
       </div>
     </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-surface/60 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <span>&copy; Pramudya Wibowo &mdash; NIM 1941720054 &bull; Kelas TI 2D &bull; Politeknik Negeri Malang</span>
-      <a href="mailto:1941720054@student.polinema.ac.id" class="font-mono-code hover:text-sky-500 transition">1941720054@student.polinema.ac.id</a>
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950">
+    <div class="max-w-4xl mx-auto px-5 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500 dark:text-stone-400">
+      <div>&copy; Pramudya Wibowo &middot; NIM 1941720054 &middot; Politeknik Negeri Malang</div>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html" class="hover:text-stone-900 dark:hover:text-stone-100">Beranda</a>
+        <a href="about.html" class="hover:text-stone-900 dark:hover:text-stone-100">Tentang</a>
+        <a href="menu.html" class="hover:text-stone-900 dark:hover:text-stone-100">Portofolio</a>
+        <a href="pesan.html" class="hover:text-stone-900 dark:hover:text-stone-100">Kontak</a>
+        <a href="login.html" class="hover:text-stone-900 dark:hover:text-stone-100">Login</a>
+      </div>
     </div>
   </footer>
 
   <script src="assets/app.js"></script>
   <script>
     (function () {
-      const fLogin = document.getElementById('form-login');
-      const fReg = document.getElementById('form-register');
-      const tabs = document.querySelectorAll('.auth-tab-btn');
+      const tabBtns = document.querySelectorAll('.auth-tab');
+      const panels = document.querySelectorAll('.auth-panel');
 
-      function switchMode(mode) {
-        const isLogin = mode === 'login';
-        fLogin.classList.toggle('hidden', !isLogin);
-        fReg.classList.toggle('hidden', isLogin);
-        tabs.forEach((t) => {
-          const active = t.getAttribute('data-auth-tab') === mode;
-          t.className =
-            'auth-tab-btn py-2.5 rounded-xl text-sm transition ' +
+      function switchTab(name) {
+        tabBtns.forEach((btn) => {
+          const active = btn.getAttribute('data-auth-tab') === name;
+          btn.className =
+            'auth-tab pb-2.5 -mb-px border-b-2 transition-colors ' +
             (active
-              ? 'font-semibold bg-white dark:bg-white/10 text-sky-600 dark:text-sky-300 shadow-sm'
-              : 'font-medium text-slate-500 dark:text-slate-400');
+              ? 'border-stone-900 dark:border-stone-100 font-semibold text-stone-900 dark:text-stone-100'
+              : 'border-transparent text-stone-500 hover:text-stone-900 dark:hover:text-stone-200');
         });
+        panels.forEach((p) => p.classList.toggle('hidden', p.id !== 'panel-' + name));
       }
 
-      document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => switchMode(btn.getAttribute('data-auth-tab')));
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-auth-tab')));
       });
 
-      document.querySelectorAll('[data-eye]').forEach((btn) => {
+      // Toggle password visibility
+      document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const inp = document.getElementById(btn.getAttribute('data-eye'));
-          if (!inp) return;
-          const hidden = inp.type === 'password';
-          inp.type = hidden ? 'text' : 'password';
+          const targetId = btn.getAttribute('data-toggle-pass');
+          const input = document.getElementById(targetId);
+          if (!input) return;
+          const isPassword = input.type === 'password';
+          input.type = isPassword ? 'text' : 'password';
           const icon = btn.querySelector('i');
           if (icon) {
-            icon.setAttribute('data-lucide', hidden ? 'eye-off' : 'eye');
+            icon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
             if (window.lucide) window.lucide.createIcons();
           }
         });
       });
 
-      // Password strength meter
-      const regPass = document.getElementById('r-pass');
-      const passBar = document.getElementById('pass-bar');
-      const passLabel = document.getElementById('pass-label');
+      // Password strength check
+      const regPass = document.getElementById('reg-pass');
+      const bars = document.querySelectorAll('#strength-bars span');
+      const strengthLabel = document.getElementById('strength-label');
+
+      function evaluateStrength(val) {
+        if (!val) return 0;
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 10) score++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+        if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
+        return Math.min(4, Math.max(1, score));
+      }
+
       if (regPass) {
         regPass.addEventListener('input', () => {
-          const val = regPass.value;
-          let score = 0;
-          if (val.length >= 6) score++;
-          if (val.length >= 10) score++;
-          if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
-          if (/[^A-Za-z0-9]/.test(val)) score++;
-
-          if (!val) {
-            passBar.style.width = '0%';
-            passBar.className = 'h-full bg-rose-500 transition-all duration-300';
-            passLabel.textContent = 'Kosong';
-          } else if (score <= 1) {
-            passBar.style.width = '30%';
-            passBar.className = 'h-full bg-rose-500 transition-all duration-300';
-            passLabel.textContent = 'Lemah';
-          } else if (score === 2) {
-            passBar.style.width = '65%';
-            passBar.className = 'h-full bg-amber-500 transition-all duration-300';
-            passLabel.textContent = 'Sedang';
-          } else {
-            passBar.style.width = '100%';
-            passBar.className = 'h-full bg-emerald-500 transition-all duration-300';
-            passLabel.textContent = 'Kuat';
-          }
+          const score = evaluateStrength(regPass.value);
+          const labels = ['—', 'Lemah', 'Cukup', 'Baik', 'Kuat'];
+          const colors = [
+            'bg-stone-200 dark:bg-stone-800',
+            'bg-red-500',
+            'bg-amber-500',
+            'bg-teal-500',
+            'bg-teal-600'
+          ];
+          bars.forEach((bar, idx) => {
+            bar.className = 'h-1 rounded ' + (idx < score ? colors[score] : colors[0]);
+          });
+          strengthLabel.textContent = 'Kekuatan sandi: ' + labels[score];
         });
       }
 
-      fLogin.addEventListener('submit', (e) => {
+      // Login form submit
+      document.getElementById('panel-login').addEventListener('submit', (e) => {
         e.preventDefault();
-        const u = document.getElementById('l-user').value.trim();
-        const p = document.getElementById('l-pass').value;
-        if (!u || !p) {
-          window.showToast('Harap masukkan username dan kata sandi.', 'error');
+        const user = document.getElementById('login-user').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        if (!user || !pass) {
+          window.showToast('Isi username dan kata sandi terlebih dahulu', 'error');
           return;
         }
-        window.showToast('Demo masuk berhasil! Halo, ' + u + '.');
-        fLogin.reset();
+        window.showToast('Masuk berhasil (demo) — selamat datang, ' + user);
       });
 
-      fReg.addEventListener('submit', (e) => {
+      // Register form submit
+      document.getElementById('panel-register').addEventListener('submit', (e) => {
         e.preventDefault();
-        const n = document.getElementById('r-name').value.trim();
-        const em = document.getElementById('r-email').value.trim();
-        const p = document.getElementById('r-pass').value;
-        if (!n || !em || p.length < 6) {
-          window.showToast('Lengkapi semua kolom & gunakan sandi minimal 6 karakter.', 'error');
+        const name = document.getElementById('reg-name').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const pass = document.getElementById('reg-pass').value;
+        const confirm = document.getElementById('reg-confirm').value;
+
+        if (!name || !email || !pass) {
+          window.showToast('Lengkapi semua kolom pendaftaran', 'error');
           return;
         }
-        window.showToast('Demo akun berhasil dibuat untuk ' + n + '!');
-        fReg.reset();
-        passBar.style.width = '0%';
-        passLabel.textContent = 'Kosong';
-        switchMode('login');
+        if (pass.length < 6) {
+          window.showToast('Kata sandi minimal 6 karakter', 'error');
+          return;
+        }
+        if (pass !== confirm) {
+          window.showToast('Konfirmasi kata sandi tidak cocok', 'error');
+          return;
+        }
+        window.showToast('Pendaftaran demo berhasil untuk ' + name);
+        e.target.reset();
+        bars.forEach((b) => { b.className = 'h-1 rounded bg-stone-200 dark:bg-stone-800'; });
+        strengthLabel.textContent = 'Kekuatan sandi: —';
+        switchTab('login');
       });
     })();
   </script>
