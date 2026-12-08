@@ -1,98 +1,457 @@
-<!--
-	Pramudya Wibowo
-	TI 2D
--->
 <!DOCTYPE html>
-<html>
-
+<html lang="id" class="dark">
 <head>
-    <title>Warkop Gunung</title>
-    <link rel="stylesheet" type="text/css" href="assets/stylemenu.css">
-    <link rel="icon" href="img/ikon.png">
-    <script src="assets/jquery-3.5.1.js"></script>
-    <link rel="stylesheet" href="assets/fontawesome-free-5.15.1-web/css/all.css">
-    <script>
-        var i = 0;
-        $(document).ready(function() {
-            $('.slider1 img, .slider2 img, .slider3 img').hide();
-            showNextImage();
-            setInterval('showNextImage()', 3000);
-        });
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio karya web Pramudya Wibowo — termasuk galeri interaktif Warkop Gunung, kalkulator pemesanan, dan antarmuka portal.">
+  <title>Portofolio &amp; Karya — Pramudya Wibowo</title>
+  <link rel="icon" href="img/polinema.png">
 
-        function showNextImage() {
-            i++;
-            $('#robustagold' + i).appendTo('.slider1').fadeIn(1100).delay(1100).fadeOut(1100);
-            $('#luwaktoraja' + i).appendTo('.slider2').fadeIn(1100).delay(1100).fadeOut(1100);
-            $('#sumatera' + i).appendTo('.slider3').fadeIn(1100).delay(1100).fadeOut(1100);
-            if (i == 3) {
-                i = 0;
-            }
-        };
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    </script>
-    <script>
-        $(function() {
-            $(".navbar").load("assets/navbar.html");
-            $("footer").load("assets/footer.html");
-        });
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060913',
+            surface: '#0d1323'
+          }
+        }
+      }
+    };
+    (function(){
+      var t = localStorage.getItem('pw-theme-v2');
+      if (t === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+    })();
+  </script>
 
-    </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/custom.css">
 </head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
 
-<body>
-    <div class="header">
-        <div class="bg">
-            <a href="#"><img class="logo" src="img/logo.png"></a>
-            <div class="judul">Warkop Gunung</div>
+  <!-- Ambient Aurora -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-dot-grid opacity-70"></div>
+    <div class="animate-float-slow absolute -top-32 -left-24 w-[480px] h-[480px] rounded-full bg-amber-500/15 dark:bg-amber-500/15 blur-[130px]"></div>
+    <div class="animate-float-slower absolute top-1/2 -right-32 w-[480px] h-[480px] rounded-full bg-sky-500/15 dark:bg-sky-500/20 blur-[130px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-50 px-4">
+    <div class="max-w-5xl mx-auto rounded-full border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/40 px-4 sm:px-5 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold text-sm grid place-items-center shadow-md shadow-sky-500/25 group-hover:scale-105 transition">PW</span>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-display font-bold text-sm tracking-tight">Pramudya Wibowo</div>
+          <div class="font-mono-code text-[11px] text-slate-500 dark:text-slate-400">pramudyawibowo.github.io</div>
         </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-white/5 p-1 rounded-full border border-slate-200/70 dark:border-white/5">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Beranda</a>
+        <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Tentang</a>
+        <a href="menu.html" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-white/10 text-sky-600 dark:text-sky-300 shadow-sm">Portofolio</a>
+        <a href="pesan.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="login.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 hover:border-sky-400/60 hover:text-sky-500 dark:hover:text-sky-300 transition">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Portal</span>
+        </a>
+        <button type="button" data-theme-toggle aria-label="Ganti tema" class="w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-500 transition">
+          <i data-theme-icon data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <button type="button" data-mobile-toggle aria-label="Buka menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
-    <div class="navbar"></div>
-    <div class="container">
-        <div class="text welcome">
-            <h2><b>DAFTAR MENU</b></h2>
-            <p>di <font style="font-family: Brush Script MT;">Warkop Gunung</font>, kami menyediakan berbagai macam menu kopi original dari berbagai daerah di Indonesia, teknik khas peracikan, serta pemandangan latar belakang Pegunungan Dataran Tinggi Hyang Argopuro</p>
-        </div>
-        <div class="banner"></div>
-        <div class="text konten">
-            <h3>DAFTAR MENU</h3>
-        </div>
-        <section class="menus">
-            <div class="menu">
-                <div class="slider1">
-                    <img id="robustagold1" src="img/robustagold1.jpg">
-                    <img id="robustagold2" src="img/robustagold2.jpg">
-                    <img id="robustagold3" src="img/robustagold3.jpg">
-                </div>
-                <div class="title">
-                    <h3>Robusta Gold</h3>
-                    <b>Rp. 8.000</b>
-                </div>
-            </div>
-            <div class="menu">
-                <div class="slider2">
-                    <img id="luwaktoraja1" src="img/luwaktoraja1.jpg">
-                    <img id="luwaktoraja2" src="img/luwaktoraja2.jpg">
-                    <img id="luwaktoraja3" src="img/luwaktoraja3.jpg">
-                </div>
-                <div class="title">
-                    <h3>Luwak Toraja</h3>
-                    <b>Rp. 22.000</b>
-                </div>
-            </div>
-            <div class="menu">
-                <div class="slider3">
-                    <img id="sumatera1" src="img/sumatera1.jpg">
-                    <img id="sumatera2" src="img/sumatera2.jpg">
-                    <img id="sumatera3" src="img/sumatera3.jpg">
-                </div>
-                <div class="title">
-                    <h3>Sumatera Mandheling</h3>
-                    <b>Rp. 12.000</b>
-                </div>
-            </div>
-        </section>
-        <footer></footer>
+
+    <div id="mobile-nav" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="home" class="w-4 h-4"></i> Beranda</a>
+      <a href="about.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="user" class="w-4 h-4"></i> Tentang Saya</a>
+      <a href="menu.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-300 font-semibold text-sm"><i data-lucide="briefcase" class="w-4 h-4"></i> Portofolio &amp; Karya</a>
+      <a href="pesan.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="mail" class="w-4 h-4"></i> Kontak &amp; Simulasi</a>
+      <a href="login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="shield" class="w-4 h-4"></i> Portal Akses</a>
     </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-20">
+
+    <!-- Page Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-2">
+          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Portofolio &amp; Studi Kasus
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">
+          Karya &amp; <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-amber-400 bg-clip-text text-transparent">Galeri Proyek</span>
+        </h1>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3">
+          Rangkaian proyek web pribadi dan perkuliahan Desain &amp; Pemrograman Web, termasuk studi kasus interaktif <strong>Warkop Gunung</strong>.
+        </p>
+      </div>
+      <a href="pesan.html#kalkulator" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg shadow-amber-500/20 hover:-translate-y-0.5 transition self-start md:self-auto">
+        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+        <span>Coba Simulasi Pesanan</span>
+      </a>
+    </section>
+
+    <!-- Filterable Portfolio Grid -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap gap-2 reveal" role="tablist" aria-label="Filter proyek">
+        <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-sky-500 text-white shadow shadow-sky-500/25 transition">Semua Karya</button>
+        <button type="button" data-filter="web" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400 transition">Web Design</button>
+        <button type="button" data-filter="interaktif" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400 transition">Aplikasi Interaktif</button>
+        <button type="button" data-filter="ui" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400 transition">UI Showcase</button>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article data-cat="web" class="group rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 hover:-translate-y-1 transition reveal flex flex-col">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="img/coffee1.jpg" alt="Warkop Gunung" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-500 text-slate-950">Web Design</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h2 class="font-display font-bold text-xl mb-2">Warkop Gunung &mdash; Katalog Kopi Nusantara</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Website kedai kopi berlatar Dataran Tinggi Hyang Argopuro lengkap dengan galeri slider interaktif dan panduan rasio seduh kopi.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">HTML5</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Tailwind CSS</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Gallery Lightbox</span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between">
+              <span class="font-mono-code text-xs text-slate-500">Studi Kasus Utama</span>
+              <a href="#warkop-galeri" class="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 dark:text-amber-400 hover:underline">Lihat Galeri <i data-lucide="arrow-down" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="interaktif" class="group rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 hover:-translate-y-1 transition reveal flex flex-col">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="img/coffee2.jpg" alt="Simulasi Pemesanan" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-sky-500 text-white">Aplikasi Interaktif</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h2 class="font-display font-bold text-xl mb-2">Simulasi Kasir &amp; Diskon Member</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Antarmuka pemesanan kopi ala kasir modern dengan tombol tambah/kurang kuantitas, skema diskon otomatis, dan ringkasan struk real-time.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">State Logic</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Live Receipt</span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between">
+              <span class="font-mono-code text-xs text-slate-500">pesan.html</span>
+              <a href="pesan.html#kalkulator" class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-600 dark:text-sky-400 hover:underline">Buka Demo <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="ui" class="group rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 hover:-translate-y-1 transition reveal flex flex-col">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="img/banner.jpg" alt="Portal Autentikasi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-violet-500 text-white">UI Showcase</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h2 class="font-display font-bold text-xl mb-2">Portal Autentikasi Glassmorphism</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Desain halaman Masuk &amp; Daftar Akun modern dengan meteran kekuatan kata sandi, toggle visibilitas, dan notifikasi responsif.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Auth UX</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Glass UI</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Validation</span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between">
+              <span class="font-mono-code text-xs text-slate-500">login.html</span>
+              <a href="login.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 dark:text-violet-400 hover:underline">Lihat UI <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <article data-cat="web" class="group rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 hover:-translate-y-1 transition reveal flex flex-col">
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img src="img/sumatera1.jpg" alt="Profil Pribadi Interaktif" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500 text-slate-950">Personal Brand</span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <h2 class="font-display font-bold text-xl mb-2">Profil &amp; Eksplorasi Biodata Interaktif</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Halaman profil personal dengan layout Bento Grid, tab biodata, riwayat pendidikan timeline, serta peta lokasi ganda Polinema &amp; Probolinggo.</p>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Bento Grid</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Dark/Light</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono-code bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">OpenStreetMap</span>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between">
+              <span class="font-mono-code text-xs text-slate-500">about.html</span>
+              <a href="about.html" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Lihat Profil <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WARKOP GUNUNG CASE STUDY GALLERY -->
+    <section id="warkop-galeri" class="space-y-8 pt-6 border-t border-slate-200/80 dark:border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 reveal">
+        <div>
+          <span class="inline-flex items-center gap-1.5 font-mono-code text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">
+            <i data-lucide="coffee" class="w-3.5 h-3.5"></i> Studi Kasus &bull; Warkop Gunung
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Galeri Menu Kopi Nusantara</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
+            Klik foto untuk memperbesar (lightbox) atau gunakan navigasi slide untuk melihat seluruh varian foto kopi dari proyek <em>Warkop Gunung</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Robusta Gold -->
+        <article class="rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-slate-900 group" data-coffee-slider>
+            <img src="img/robustagold1.jpg" alt="Robusta Gold — Foto 1" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-500 cursor-zoom-in">
+            <img src="img/robustagold2.jpg" alt="Robusta Gold — Foto 2" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 cursor-zoom-in">
+            <img src="img/robustagold3.jpg" alt="Robusta Gold — Foto 3" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 cursor-zoom-in">
+            <button type="button" data-prev aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button type="button" data-next aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md">
+              <button type="button" data-dot="0" aria-label="Slide 1" class="w-5 h-1.5 rounded-full bg-white transition-all"></button>
+              <button type="button" data-dot="1" aria-label="Slide 2" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+              <button type="button" data-dot="2" aria-label="Slide 3" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg">Robusta Gold</h3>
+              <span class="font-mono-code text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">Rp 8.000</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Aroma sangrai klasik dengan karakter rasa tegas dan body penuh, cocok sebagai teman fokus bekerja maupun santai.</p>
+          </div>
+        </article>
+
+        <!-- Luwak Toraja -->
+        <article class="rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-slate-900 group" data-coffee-slider>
+            <img src="img/luwaktoraja1.jpg" alt="Luwak Toraja — Foto 1" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-500 cursor-zoom-in">
+            <img src="img/luwaktoraja2.jpg" alt="Luwak Toraja — Foto 2" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 cursor-zoom-in">
+            <img src="img/luwaktoraja3.jpg" alt="Luwak Toraja — Foto 3" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 cursor-zoom-in">
+            <button type="button" data-prev aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button type="button" data-next aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md">
+              <button type="button" data-dot="0" aria-label="Slide 1" class="w-5 h-1.5 rounded-full bg-white transition-all"></button>
+              <button type="button" data-dot="1" aria-label="Slide 2" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+              <button type="button" data-dot="2" aria-label="Slide 3" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg">Luwak Toraja</h3>
+              <span class="font-mono-code text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">Rp 22.000</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Kopi premium dataran tinggi Toraja dengan keasaman halus, sentuhan rempah lembut, dan karakter rasa yang elegan.</p>
+          </div>
+        </article>
+
+        <!-- Sumatera Mandheling -->
+        <article class="rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-slate-900 group" data-coffee-slider>
+            <img src="img/sumatera1.jpg" alt="Sumatera Mandheling — Foto 1" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-500 cursor-zoom-in">
+            <img src="img/sumatera2.jpg" alt="Sumatera Mandheling — Foto 2" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 cursor-zoom-in">
+            <img src="img/sumatera3.jpg" alt="Sumatera Mandheling — Foto 3" class="coffee-slide absolute inset-0 w-full h-full object-cover opacity-0 pointer-events-none transition-opacity duration-500 cursor-zoom-in">
+            <button type="button" data-prev aria-label="Foto sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button type="button" data-next aria-label="Foto berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 text-white backdrop-blur-md grid place-items-center opacity-0 group-hover:opacity-100 transition"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md">
+              <button type="button" data-dot="0" aria-label="Slide 1" class="w-5 h-1.5 rounded-full bg-white transition-all"></button>
+              <button type="button" data-dot="1" aria-label="Slide 2" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+              <button type="button" data-dot="2" aria-label="Slide 3" class="w-1.5 h-1.5 rounded-full bg-white/45 transition-all"></button>
+            </div>
+          </div>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg">Sumatera Mandheling</h3>
+              <span class="font-mono-code text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">Rp 12.000</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-400 flex-1">Arabika khas Sumatera dengan aroma cokelat pekat, nuansa earthy, serta aftertaste manis yang bertahan lama.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BREWING RATIO NOTES -->
+    <section class="rounded-[2rem] border border-amber-500/20 bg-gradient-to-br from-amber-500/10 via-transparent to-indigo-500/10 p-7 sm:p-10 reveal space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="font-mono-code text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">Catatan Kopi &bull; Gunung Argopuro</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-1">Filosofi &amp; Golden Cup Ratio</h2>
+        </div>
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-amber-500/25">
+          <span class="font-display font-extrabold text-2xl text-amber-500">1 : 18</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400 leading-tight">55g Kopi<br>1000ml Air (SCAA)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-white/80 dark:bg-surface/80 border border-slate-200/80 dark:border-white/10">
+          <h3 class="font-display font-bold text-base mb-2 flex items-center gap-2"><i data-lucide="droplets" class="w-4 h-4 text-amber-500"></i> Kopi Tanpa Gula</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Berdasarkan jurnal <em>The Golden Cup Ratio</em> dari SCAA, rasio ideal untuk 55 gram kopi adalah 1 liter air (1:18) untuk mengekstrak karakter asli biji kopi secara seimbang.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/80 dark:bg-surface/80 border border-slate-200/80 dark:border-white/10">
+          <h3 class="font-display font-bold text-base mb-2 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> Kopi &amp; Gula</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Untuk penikmat rasa manis, takaran umum sekitar 1,5 sendok gula per 1 sendok kopi — atau dapat dikombinasikan dengan creamer, susu UHT, hingga cokelat sesuai selera.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/80 dark:bg-surface/80 border border-slate-200/80 dark:border-white/10">
+          <h3 class="font-display font-bold text-base mb-2 flex items-center gap-2"><i data-lucide="flame" class="w-4 h-4 text-amber-500"></i> Kopi Hitam</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Ketepatan takaran dan teknik penyeduhan menjadikan racikan kopi hitam selalu menarik untuk dieksplorasi — sebuah hobi unik yang menantang bagi pecinta kopi.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+    <button type="button" id="lightbox-close" aria-label="Tutup pratinjau" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white grid place-items-center transition">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <div class="max-w-3xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] mx-auto rounded-3xl shadow-2xl border border-white/15 object-contain">
+      <p id="lightbox-caption" class="text-sm text-slate-300 font-medium mt-4"></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-surface/60 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200/80 dark:border-white/10">
+        <div class="flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold grid place-items-center">PW</span>
+          <div>
+            <div class="font-display font-bold text-base">Pramudya Wibowo</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">D4 Teknik Informatika &bull; Politeknik Negeri Malang &bull; Probolinggo</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <a href="index.html" class="hover:text-sky-500 transition">Beranda</a>
+          <a href="about.html" class="hover:text-sky-500 transition">Tentang</a>
+          <a href="menu.html" class="hover:text-sky-500 transition">Portofolio</a>
+          <a href="pesan.html" class="hover:text-sky-500 transition">Kontak</a>
+          <a href="login.html" class="hover:text-sky-500 transition">Portal</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span>&copy; Pramudya Wibowo &mdash; NIM 1941720054 &bull; Kelas TI 2D</span>
+        <a href="mailto:1941720054@student.polinema.ac.id" class="font-mono-code hover:text-sky-500 transition">1941720054@student.polinema.ac.id</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#projects-grid [data-cat]');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.className =
+              'filter-btn px-4 py-2 rounded-full text-xs font-semibold transition ' +
+              (active
+                ? 'bg-sky-500 text-white shadow shadow-sky-500/25'
+                : 'border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400');
+          });
+          cards.forEach((c) => {
+            c.classList.toggle('hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+          });
+        });
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+      const lbClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, alt) {
+        lbImg.src = src;
+        lbImg.alt = alt;
+        lbCap.textContent = alt;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      document.querySelectorAll('[data-coffee-slider]').forEach((slider, idx) => {
+        const slides = slider.querySelectorAll('.coffee-slide');
+        const dots = slider.querySelectorAll('[data-dot]');
+        const prevBtn = slider.querySelector('[data-prev]');
+        const nextBtn = slider.querySelector('[data-next]');
+        let current = 0;
+        let paused = false;
+
+        function go(index) {
+          current = (index + slides.length) % slides.length;
+          slides.forEach((img, i) => {
+            const active = i === current;
+            img.classList.toggle('opacity-100', active);
+            img.classList.toggle('opacity-0', !active);
+            img.classList.toggle('pointer-events-none', !active);
+          });
+          dots.forEach((dot, i) => {
+            const active = i === current;
+            dot.className = active
+              ? 'w-5 h-1.5 rounded-full bg-white transition-all'
+              : 'w-1.5 h-1.5 rounded-full bg-white/45 transition-all';
+          });
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); go(current - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); go(current + 1); });
+        dots.forEach((d) => {
+          d.addEventListener('click', (e) => {
+            e.stopPropagation();
+            go(parseInt(d.getAttribute('data-dot'), 10));
+          });
+        });
+        slides.forEach((img) => {
+          img.addEventListener('click', () => openLightbox(img.src, img.alt));
+        });
+
+        slider.addEventListener('mouseenter', () => { paused = true; });
+        slider.addEventListener('mouseleave', () => { paused = false; });
+
+        setInterval(() => {
+          if (!paused) go(current + 1);
+        }, 3500 + idx * 500);
+      });
+    })();
+  </script>
 </body>
-
 </html>

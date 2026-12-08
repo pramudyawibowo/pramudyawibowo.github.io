@@ -1,167 +1,496 @@
-<!--
-	Pramudya Wibowo
-	TI 2D
--->
 <!DOCTYPE html>
-<html>
-
+<html lang="id" class="dark">
 <head>
-    <title>Warkop Gunung</title>
-    <link rel="stylesheet" type="text/css" href="assets/stylepesan.css">
-    <link rel="stylesheet" type="text/css" href="assets/stylemennu.css">
-    <link rel="icon" href="img/ikon.png">
-    <script src="assets/jquery-3.5.1.js"></script>
-    <link rel="stylesheet" href="assets/fontawesome-free-5.15.1-web/css/all.css">
-    <script>
-        $(function() {
-            $(".navbar").load("assets/navbar.html");
-            $("footer").load("assets/footer.html");
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hubungi Pramudya Wibowo atau coba simulasi kasir & diskon interaktif Warkop Gunung.">
+  <title>Kontak &amp; Simulasi — Pramudya Wibowo</title>
+  <link rel="icon" href="img/polinema.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060913',
+            surface: '#0d1323'
+          }
+        }
+      }
+    };
+    (function(){
+      var t = localStorage.getItem('pw-theme-v2');
+      if (t === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+    })();
+  </script>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/custom.css">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Ambient Aurora -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-dot-grid opacity-70"></div>
+    <div class="animate-float-slow absolute -top-32 left-1/4 w-[480px] h-[480px] rounded-full bg-sky-500/15 dark:bg-sky-500/20 blur-[130px]"></div>
+    <div class="animate-float-slower absolute bottom-0 -right-24 w-[480px] h-[480px] rounded-full bg-amber-500/15 dark:bg-amber-500/15 blur-[130px]"></div>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-50 px-4">
+    <div class="max-w-5xl mx-auto rounded-full border border-slate-200/80 dark:border-white/10 bg-white/75 dark:bg-slate-900/70 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/40 px-4 sm:px-5 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold text-sm grid place-items-center shadow-md shadow-sky-500/25 group-hover:scale-105 transition">PW</span>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-display font-bold text-sm tracking-tight">Pramudya Wibowo</div>
+          <div class="font-mono-code text-[11px] text-slate-500 dark:text-slate-400">pramudyawibowo.github.io</div>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-1 bg-slate-100/80 dark:bg-white/5 p-1 rounded-full border border-slate-200/70 dark:border-white/5">
+        <a href="index.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Beranda</a>
+        <a href="about.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Tentang</a>
+        <a href="menu.html" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">Portofolio</a>
+        <a href="pesan.html" class="px-4 py-1.5 rounded-full text-sm font-semibold bg-white dark:bg-white/10 text-sky-600 dark:text-sky-300 shadow-sm">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="login.html" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 dark:border-white/10 bg-slate-100/70 dark:bg-white/5 hover:border-sky-400/60 hover:text-sky-500 dark:hover:text-sky-300 transition">
+          <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          <span>Portal</span>
+        </a>
+        <button type="button" data-theme-toggle aria-label="Ganti tema" class="w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200 hover:border-sky-400 hover:text-sky-500 transition">
+          <i data-theme-icon data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+        <button type="button" data-mobile-toggle aria-label="Buka menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 grid place-items-center text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-2xl p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="home" class="w-4 h-4"></i> Beranda</a>
+      <a href="about.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="user" class="w-4 h-4"></i> Tentang Saya</a>
+      <a href="menu.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="briefcase" class="w-4 h-4"></i> Portofolio &amp; Karya</a>
+      <a href="pesan.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-300 font-semibold text-sm"><i data-lucide="mail" class="w-4 h-4"></i> Kontak &amp; Simulasi</a>
+      <a href="login.html" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 font-medium text-sm"><i data-lucide="shield" class="w-4 h-4"></i> Portal Akses</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-20">
+
+    <!-- Page Title -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
+      <div class="max-w-2xl">
+        <span class="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-2">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i> Hubungi Saya &amp; Demo Kasir
+        </span>
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight">
+          Kirim <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">Pesan</span>
+        </h1>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-3">
+          Punya pertanyaan, tawaran kolaborasi, atau sekadar ingin berkenalan? Kirim pesan melalui formulir di bawah, atau coba simulasi pemesanan kopi <strong>Warkop Gunung</strong>.
+        </p>
+      </div>
+      <a href="#kalkulator" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-slate-300 dark:border-white/15 bg-white/80 dark:bg-white/5 hover:border-amber-400 hover:text-amber-500 transition self-start md:self-auto">
+        <i data-lucide="coffee" class="w-4 h-4"></i>
+        <span>Ke Simulasi Kasir</span>
+      </a>
+    </section>
+
+    <!-- CONTACT SPLIT SECTION -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Contact Info Card -->
+      <div class="lg:col-span-5 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30 space-y-6 reveal">
+        <div>
+          <h2 class="font-display font-bold text-2xl">Info Kontak Langsung</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Klik tombol salin untuk menyalin detail kontak ke clipboard Anda.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-500 grid place-items-center shrink-0"><i data-lucide="mail" class="w-4 h-4"></i></span>
+              <div class="min-w-0">
+                <div class="text-[11px] uppercase font-mono-code text-slate-500">Email</div>
+                <div class="text-xs sm:text-sm font-mono-code font-semibold truncate">1941720054@student.polinema.ac.id</div>
+              </div>
+            </div>
+            <button type="button" data-copy="1941720054@student.polinema.ac.id" data-copy-label="Email" class="w-9 h-9 rounded-xl border border-slate-300 dark:border-white/15 grid place-items-center hover:border-sky-400 hover:text-sky-500 transition shrink-0" title="Salin Email">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 grid place-items-center shrink-0"><i data-lucide="phone" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-[11px] uppercase font-mono-code text-slate-500">Telepon / WA</div>
+                <div class="text-sm font-mono-code font-semibold">0822-4410-1304</div>
+              </div>
+            </div>
+            <button type="button" data-copy="082244101304" data-copy-label="Nomor HP" class="w-9 h-9 rounded-xl border border-slate-300 dark:border-white/15 grid place-items-center hover:border-sky-400 hover:text-sky-500 transition shrink-0" title="Salin Nomor HP">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/5">
+            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-500 grid place-items-center shrink-0"><i data-lucide="map-pin" class="w-4 h-4"></i></span>
+            <div>
+              <div class="text-[11px] uppercase font-mono-code text-slate-500">Lokasi</div>
+              <div class="text-sm font-semibold">Politeknik Negeri Malang &bull; Probolinggo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-200/80 dark:border-white/10">
+          <div class="text-xs font-mono-code uppercase text-slate-500 mb-3">Media Sosial</div>
+          <div class="flex gap-2.5">
+            <a href="https://github.com/pramudyawibowo" target="_blank" rel="noopener noreferrer" class="flex-1 h-11 rounded-2xl border border-slate-200 dark:border-white/10 grid place-items-center hover:border-sky-400 hover:text-sky-500 transition" aria-label="GitHub"><i data-lucide="github" class="w-4 h-4"></i></a>
+            <a href="https://www.instagram.com/pramudyawibowo_" target="_blank" rel="noopener noreferrer" class="flex-1 h-11 rounded-2xl border border-slate-200 dark:border-white/10 grid place-items-center hover:border-pink-400 hover:text-pink-500 transition" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="https://www.twitter.com/pramudyawibowo" target="_blank" rel="noopener noreferrer" class="flex-1 h-11 rounded-2xl border border-slate-200 dark:border-white/10 grid place-items-center hover:border-sky-400 hover:text-sky-500 transition" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+            <a href="https://www.facebook.com/pramudyawib" target="_blank" rel="noopener noreferrer" class="flex-1 h-11 rounded-2xl border border-slate-200 dark:border-white/10 grid place-items-center hover:border-blue-400 hover:text-blue-500 transition" aria-label="Facebook"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form Card -->
+      <div class="lg:col-span-7 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 dark:shadow-black/30 reveal">
+        <h2 class="font-display font-bold text-2xl mb-1">Formulir Pesan</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">Isi kolom berikut untuk menyusun pesan kepada Pramudya Wibowo.</p>
+
+        <form id="contact-form" class="space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="c-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Nama Lengkap</label>
+              <input id="c-name" type="text" placeholder="Nama Anda" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+            </div>
+            <div>
+              <label for="c-email" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Alamat Email</label>
+              <input id="c-email" type="email" placeholder="nama@email.com" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+            </div>
+          </div>
+
+          <div>
+            <label for="c-subject" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Subjek</label>
+            <input id="c-subject" type="text" placeholder="Contoh: Kolaborasi Pembuatan Website" required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition">
+          </div>
+
+          <div>
+            <label for="c-message" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Pesan</label>
+            <textarea id="c-message" rows="4" placeholder="Tulis pesan Anda di sini..." required class="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/60 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500 transition resize-y"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button type="submit" class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-sky-500 via-indigo-500 to-violet-500 shadow-lg shadow-sky-500/25 hover:-translate-y-0.5 transition">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Kirim Pesan</span>
+            </button>
+            <a id="mailto-btn" href="mailto:1941720054@student.polinema.ac.id" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border border-slate-300 dark:border-white/15 hover:border-sky-400 transition">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>Buka Email</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DEMO: CAFE POS ORDER SIMULATOR -->
+    <section id="kalkulator" class="space-y-8 pt-10 border-t border-slate-200/80 dark:border-white/10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+        <div>
+          <span class="inline-flex items-center gap-1.5 font-mono-code text-xs uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">
+            <i data-lucide="coffee" class="w-3.5 h-3.5"></i> Demo Interaktif Portofolio
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Simulasi Kasir Warkop Gunung</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl">
+            Atur jumlah menu kopi di sebelah kiri, pilih status Member/Non-Member, dan lihat struk serta diskon dihitung otomatis secara real-time.
+          </p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-full bg-slate-200/80 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 self-start">
+          <button type="button" data-tier="non-member" class="tier-btn px-4 py-2 rounded-full text-xs font-semibold bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm transition">Non-Member</button>
+          <button type="button" data-tier="member" class="tier-btn px-4 py-2 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-400 transition inline-flex items-center gap-1.5"><i data-lucide="crown" class="w-3.5 h-3.5 text-amber-500"></i> Member</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Coffee Menu Selector Cards -->
+        <div class="lg:col-span-7 space-y-4 reveal" id="pos-menu-list">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/25">
+            <div class="flex items-center gap-4">
+              <img src="img/robustagold1.jpg" alt="Robusta Gold" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0">
+              <div>
+                <span class="text-[11px] font-mono-code font-semibold text-amber-600 dark:text-amber-400">SIGNATURE</span>
+                <h3 class="font-display font-bold text-lg">Robusta Gold</h3>
+                <div class="font-mono-code text-sm font-bold text-slate-700 dark:text-slate-300">Rp 8.000</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-center">
+              <button type="button" data-dec="robustagold" aria-label="Kurangi Robusta Gold" class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/15 grid place-items-center hover:border-rose-400 hover:text-rose-500 transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
+              <span id="qty-robustagold" class="w-8 text-center font-mono-code font-bold text-lg">1</span>
+              <button type="button" data-inc="robustagold" aria-label="Tambah Robusta Gold" class="w-10 h-10 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white grid place-items-center shadow hover:opacity-90 transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/25">
+            <div class="flex items-center gap-4">
+              <img src="img/luwaktoraja1.jpg" alt="Luwak Toraja" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0">
+              <div>
+                <span class="text-[11px] font-mono-code font-semibold text-amber-600 dark:text-amber-400">PREMIUM</span>
+                <h3 class="font-display font-bold text-lg">Luwak Toraja</h3>
+                <div class="font-mono-code text-sm font-bold text-slate-700 dark:text-slate-300">Rp 22.000</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-center">
+              <button type="button" data-dec="luwaktoraja" aria-label="Kurangi Luwak Toraja" class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/15 grid place-items-center hover:border-rose-400 hover:text-rose-500 transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
+              <span id="qty-luwaktoraja" class="w-8 text-center font-mono-code font-bold text-lg">1</span>
+              <button type="button" data-inc="luwaktoraja" aria-label="Tambah Luwak Toraja" class="w-10 h-10 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white grid place-items-center shadow hover:opacity-90 transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-surface/80 backdrop-blur-xl shadow-lg shadow-slate-900/5 dark:shadow-black/25">
+            <div class="flex items-center gap-4">
+              <img src="img/sumatera1.jpg" alt="Sumatera Mandheling" class="w-20 h-20 rounded-2xl object-cover border border-white/10 shrink-0">
+              <div>
+                <span class="text-[11px] font-mono-code font-semibold text-amber-600 dark:text-amber-400">FAVORIT</span>
+                <h3 class="font-display font-bold text-lg">Sumatera Mandheling</h3>
+                <div class="font-mono-code text-sm font-bold text-slate-700 dark:text-slate-300">Rp 12.000</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 self-end sm:self-center">
+              <button type="button" data-dec="sumatera" aria-label="Kurangi Sumatera Mandheling" class="w-10 h-10 rounded-full border border-slate-300 dark:border-white/15 grid place-items-center hover:border-rose-400 hover:text-rose-500 transition"><i data-lucide="minus" class="w-4 h-4"></i></button>
+              <span id="qty-sumatera" class="w-8 text-center font-mono-code font-bold text-lg">0</span>
+              <button type="button" data-inc="sumatera" aria-label="Tambah Sumatera Mandheling" class="w-10 h-10 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white grid place-items-center shadow hover:opacity-90 transition"><i data-lucide="plus" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 px-2">
+            <strong>Skema Diskon:</strong> Member mendapat 5% (1 gelas), 7% (2 gelas), dan 10% (&ge;3 gelas). Non-Member mendapat 5% untuk minimal 3 gelas.
+          </p>
+        </div>
+
+        <!-- Digital Receipt Summary -->
+        <aside class="lg:col-span-5 rounded-3xl border border-slate-200/80 dark:border-white/10 bg-white/90 dark:bg-surface/90 backdrop-blur-xl p-6 sm:p-7 shadow-2xl shadow-slate-900/10 dark:shadow-black/40 reveal">
+          <div class="flex items-center justify-between pb-4 border-b border-dashed border-slate-300 dark:border-white/15">
+            <div>
+              <div class="font-mono-code text-[11px] uppercase text-amber-600 dark:text-amber-400 font-semibold">Warkop Gunung</div>
+              <h3 class="font-display font-bold text-xl">Struk Simulasi</h3>
+            </div>
+            <span id="receipt-tier-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Non-Member</span>
+          </div>
+
+          <div id="receipt-items" class="py-4 space-y-2.5 text-sm border-b border-dashed border-slate-300 dark:border-white/15 min-h-[96px]"></div>
+
+          <div class="py-4 space-y-2 text-sm">
+            <div class="flex justify-between text-slate-600 dark:text-slate-400">
+              <span>Subtotal (<span id="receipt-cups">0</span> gelas)</span>
+              <span id="receipt-subtotal" class="font-mono-code font-semibold">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-emerald-600 dark:text-emerald-400">
+              <span>Diskon (<span id="receipt-rate">0%</span>)</span>
+              <span id="receipt-discount" class="font-mono-code font-semibold">- Rp 0</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-3 mt-2 border-t border-slate-200 dark:border-white/10">
+              <span class="font-bold text-base">Total Bayar</span>
+              <span id="receipt-total" class="font-display font-extrabold text-2xl text-sky-600 dark:text-sky-400">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" id="btn-checkout" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg shadow-amber-500/20 hover:opacity-95 transition">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+              <span>Simulasi Pesan</span>
+            </button>
+            <button type="button" id="btn-reset-pos" aria-label="Reset pesanan" class="px-4 py-3 rounded-2xl border border-slate-300 dark:border-white/15 hover:border-rose-400 hover:text-rose-500 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white/60 dark:bg-surface/60 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-slate-200/80 dark:border-white/10">
+        <div class="flex items-center gap-3.5">
+          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 text-white font-mono-code font-bold grid place-items-center">PW</span>
+          <div>
+            <div class="font-display font-bold text-base">Pramudya Wibowo</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">D4 Teknik Informatika &bull; Politeknik Negeri Malang &bull; Probolinggo</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-5 text-sm font-medium text-slate-600 dark:text-slate-400">
+          <a href="index.html" class="hover:text-sky-500 transition">Beranda</a>
+          <a href="about.html" class="hover:text-sky-500 transition">Tentang</a>
+          <a href="menu.html" class="hover:text-sky-500 transition">Portofolio</a>
+          <a href="pesan.html" class="hover:text-sky-500 transition">Kontak</a>
+          <a href="login.html" class="hover:text-sky-500 transition">Portal</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+        <span>&copy; Pramudya Wibowo &mdash; NIM 1941720054 &bull; Kelas TI 2D</span>
+        <a href="mailto:1941720054@student.polinema.ac.id" class="font-mono-code hover:text-sky-500 transition">1941720054@student.polinema.ac.id</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('c-name').value.trim();
+          const email = document.getElementById('c-email').value.trim();
+          const subject = document.getElementById('c-subject').value.trim();
+          const msg = document.getElementById('c-message').value.trim();
+          if (!name || !email || !subject || !msg) {
+            window.showToast('Mohon lengkapi semua kolom pesan.', 'error');
+            return;
+          }
+          const mailto = document.getElementById('mailto-btn');
+          if (mailto) {
+            mailto.href =
+              'mailto:1941720054@student.polinema.ac.id?subject=' +
+              encodeURIComponent(subject) +
+              '&body=' +
+              encodeURIComponent('Halo Pramudya,\n\nDari: ' + name + ' (' + email + ')\n\n' + msg);
+          }
+          window.showToast('Terima kasih ' + name + '! Pesan Anda telah siap dikirim.');
+          form.reset();
+        });
+      }
+
+      const CATALOG = {
+        robustagold: { name: 'Robusta Gold', price: 8000 },
+        luwaktoraja: { name: 'Luwak Toraja', price: 22000 },
+        sumatera: { name: 'Sumatera Mandheling', price: 12000 }
+      };
+
+      const cart = { robustagold: 1, luwaktoraja: 1, sumatera: 0 };
+      let isMember = false;
+
+      const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+
+      function renderPOS() {
+        let subtotal = 0;
+        let totalCups = 0;
+        const lines = [];
+
+        Object.keys(CATALOG).forEach((key) => {
+          const qty = cart[key];
+          const qtyEl = document.getElementById('qty-' + key);
+          if (qtyEl) qtyEl.textContent = qty;
+          if (qty > 0) {
+            const lineTotal = CATALOG[key].price * qty;
+            subtotal += lineTotal;
+            totalCups += qty;
+            lines.push(
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="text-slate-700 dark:text-slate-200">' + CATALOG[key].name + ' <span class="font-mono-code text-xs text-slate-500">x' + qty + '</span></span>' +
+                '<span class="font-mono-code font-semibold">' + rp(lineTotal) + '</span>' +
+              '</div>'
+            );
+          }
         });
 
-    </script>
-    <script type="text/javascript">
-        function pesan() {
-            var jumlahpesan = document.getElementById("jumlahbaris").value;
-            var table = document.getElementById("tabelpemesanan");
-            var rowCount = table.rows.length;
-            if (rowCount > 0 || jumlahpesan == 0) {
-                for (var i = 0; i < rowCount; i++) {
-                    document.getElementById("tabelpemesanan").deleteRow(0);
-                }
-                pesan();
-            } else {
-                var row = table.insertRow(0);
-                var cell1 = row.insertCell(0);
-                var cell2 = row.insertCell(1);
-                var cell3 = row.insertCell(2);
-                var cell4 = row.insertCell(3);
-                cell1.outerHTML = '<th>Menu</th>';
-                cell2.outerHTML = '<th>Harga</th>';
-                cell3.outerHTML = '<th>Jumlah</th>';
-                cell4.outerHTML = '<th>Total</th>';
-
-                for (var i = 0; i < jumlahpesan; i++) {
-                    row = table.insertRow(1);
-                    cell1 = row.insertCell(0);
-                    cell2 = row.insertCell(1);
-                    cell3 = row.insertCell(2);
-                    cell4 = row.insertCell(3);
-                    cell1.innerHTML = '<select name="menu" id="menu' + i + '" onchange="cekharga()"><option value="robustagold">Robusta Gold</option><option value="luwaktoraja">Luwak Toraja</option><option value="sumatera">Sumatera Mandhelling</option>';
-                    cell2.innerHTML = '<div id="harga' + i + '"></div>';
-                    cell3.innerHTML = '<input type="number" min="0" value="0" id="jumlahpesanan' + i + '" onchange="cektotal()">';
-                    cell4.innerHTML = '<div id="total' + i + '">Rp.0</div>';
-                }
-                row = table.insertRow(-1);
-                cell1 = row.insertCell(0);
-                cell2 = row.insertCell(1);
-                cell1.outerHTML = '<th colspan="3">Total</th>';
-                cell2.innerHTML = '<div id="totaltotal"></div>';
-
-                row = table.insertRow(-1);
-                cell1 = row.insertCell(0);
-                cell2 = row.insertCell(1);
-                cell1.outerHTML = '<th colspan="3">Diskon</th>';
-                cell2.innerHTML = '<div id="diskon"></div>';
-                
-                row = table.insertRow(-1);
-                cell1 = row.insertCell(0);
-                cell2 = row.insertCell(1);
-                cell1.outerHTML = '<th colspan = "3">Bayar</th>';
-                cell2.innerHTML = '<div id="bayar"></div>';
-            }
-            cekharga();
-        };
-
-        function cekharga() {
-            var jumlahpesan = document.getElementById("jumlahbaris").value;
-            for (var i = 0; i < jumlahpesan; i++) {
-                var menu = document.getElementById("menu" + i).value;
-                if (menu == "robustagold") {
-                    document.getElementById("harga" + i).innerHTML = '<div id="harganya' + i + '">Rp.8000</div>';
-                } else if (menu == "luwaktoraja") {
-                    document.getElementById("harga" + i).innerHTML = '<div id="harganya' + i + '">Rp.22000</div>';
-                } else if (menu == "sumatera") {
-                    document.getElementById("harga" + i).innerHTML = '<div id="harganya' + i + '">Rp.18000</div>';
-                }
-            }
-            cektotal();
-        };
-
-        function cektotal() {
-            var jumlahpesan = document.getElementById("jumlahbaris").value;
-            for (var i = 0; i < jumlahpesan; i++) {
-                var harganya = document.getElementById("harganya" + i).innerHTML;
-                var numb = harganya.match(/\d/g).join("");
-                var harga = numb;
-                var jumlahpesanan = document.getElementById("jumlahpesanan" + i).value;
-                var total = harga * jumlahpesanan;
-                document.getElementById('total' + i).innerHTML = '<div id="totalnya' + i + '" value="' + total + '">Rp.' + total + '</div>';
-            }
-            cektotaltotal();
-        };
-
-        function cektotaltotal() {
-            var jumlahpesan = document.getElementById("jumlahbaris").value;
-            var totalpemesanan = 0;
-            for (var i = 0; i < jumlahpesan; i++) {
-                var totalnya = document.getElementById("totalnya" + i).innerHTML;
-                var numb = totalnya.match(/\d/g).join("");
-                totalpemesanan = totalpemesanan + parseInt(numb);
-
-            }
-            document.getElementById("totaltotal").innerHTML = "Rp." + totalpemesanan;
-            diskon(totalpemesanan, jumlahpesan);
-        };
-
-        function diskon(total, jumlah) {
-            var diskon = 0;
-            if (document.getElementById("member").checked){
-                if (jumlah < 2 ){
-                    diskon = total*0.05;
-                } else if (jumlah < 3){
-                    diskon = total*0.07;
-                } else {
-                    diskon = total*0.1;
-                }
-            } else {
-                if (jumlah < 3){
-                    diskon = 0;
-                } else if (jumlah < 5){
-                    diskon = total*0.05;
-                } else {
-                    diskon = total*0.05;
-                }
-            }
-            var bayar = total - Math.floor(diskon);
-            document.getElementById("diskon").innerHTML = "Rp." + Math.floor(diskon);
-            document.getElementById("bayar").innerHTML = "Rp." + bayar;
+        let rate = 0;
+        if (totalCups > 0) {
+          if (isMember) {
+            if (totalCups < 2) rate = 0.05;
+            else if (totalCups < 3) rate = 0.07;
+            else rate = 0.10;
+          } else if (totalCups >= 3) {
+            rate = 0.05;
+          }
         }
 
-    </script>
-</head>
+        const discount = Math.floor(subtotal * rate);
+        const total = subtotal - discount;
 
-<body onload="pesan()">
-    <div class="header">
-        <div class="bg">
-            <a href="#"><img class="logo" src="img/logo.png"></a>
-            <div class="judul">Warkop Gunung</div>
-        </div>
-    </div>
-    <div class="navbar"></div>
-    <div class="container">
-        <div class="text welcome">
-            <h2><b>PEMESANAN</b></h2>
-            <p>Silahkan memesan menu di <font style="font-family: Brush Script MT;">Warkop Gunung</font> melalui form di bawah ini</p>
-        </div>
-        <section class="pesanan">
-            Masukkan Jumlah Menu : <input type="number" min="0" value="1" id="jumlahbaris" onchange="pesan()"><br>
-            Kategori member anda : <input type="radio" id="member" name="kategori" onclick="cektotaltotal()"> Member <input type="radio" id="non-member" name="kategori" checked onclick="cektotaltotal()"> Non-Member
-        </section>
-        <div id="check"></div>
-        <table id="tabelpemesanan">
-        </table>
-        <footer></footer>
-    </div>
+        const itemsBox = document.getElementById('receipt-items');
+        if (itemsBox) {
+          itemsBox.innerHTML = lines.length
+            ? lines.join('')
+            : '<div class="text-center text-slate-400 text-xs py-5">Belum ada kopi dipilih. Tekan tombol + untuk menambah.</div>';
+        }
+        document.getElementById('receipt-cups').textContent = totalCups;
+        document.getElementById('receipt-subtotal').textContent = rp(subtotal);
+        document.getElementById('receipt-rate').textContent = Math.round(rate * 100) + '%';
+        document.getElementById('receipt-discount').textContent = '- ' + rp(discount);
+        document.getElementById('receipt-total').textContent = rp(total);
+
+        const badge = document.getElementById('receipt-tier-badge');
+        if (badge) {
+          badge.textContent = isMember ? 'Member VIP' : 'Non-Member';
+          badge.className = isMember
+            ? 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-600 dark:text-amber-300'
+            : 'px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300';
+        }
+      }
+
+      document.querySelectorAll('[data-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-inc');
+          cart[k] = Math.min(99, cart[k] + 1);
+          renderPOS();
+        });
+      });
+
+      document.querySelectorAll('[data-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-dec');
+          cart[k] = Math.max(0, cart[k] - 1);
+          renderPOS();
+        });
+      });
+
+      document.querySelectorAll('.tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          isMember = btn.getAttribute('data-tier') === 'member';
+          document.querySelectorAll('.tier-btn').forEach((b) => {
+            const active = b === btn;
+            b.className =
+              'tier-btn px-4 py-2 rounded-full text-xs font-semibold transition inline-flex items-center gap-1.5 ' +
+              (active
+                ? 'bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm'
+                : 'text-slate-600 dark:text-slate-400');
+          });
+          renderPOS();
+        });
+      });
+
+      document.getElementById('btn-reset-pos').addEventListener('click', () => {
+        cart.robustagold = 0;
+        cart.luwaktoraja = 0;
+        cart.sumatera = 0;
+        renderPOS();
+        window.showToast('Keranjang simulasi dikosongkan.');
+      });
+
+      document.getElementById('btn-checkout').addEventListener('click', () => {
+        const totalText = document.getElementById('receipt-total').textContent;
+        const cups = parseInt(document.getElementById('receipt-cups').textContent, 10);
+        if (cups === 0) {
+          window.showToast('Pilih minimal 1 menu kopi terlebih dahulu.', 'error');
+          return;
+        }
+        window.showToast('Simulasi pesanan ' + cups + ' gelas (' + totalText + ') berhasil!');
+      });
+
+      renderPOS();
+    })();
+  </script>
 </body>
-
 </html>
